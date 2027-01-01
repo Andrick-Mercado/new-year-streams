@@ -79,7 +79,7 @@ for (const h of seen.values()) { h.station = stations.find(([, r]) => r.test(h.b
 for (const h of [...seen.values()].sort((a, b) => b.news - a.news || b.watching - a.watching)) {
   if (report.added.length >= ADD_PER_ROUND) break;
   const place = h.station ?? places.find(([, r]) => r.test(h.title))?.[0];
-  if (have.has(h.id) || blocked.includes(h.id) || !/^[\w-]{11}$/.test(h.id) || !place || (!h.news && h.watching < MIN_WATCHING) || (!h.station && !topic.test(h.title)) || no.test(h.title + ' ' + h.by)) continue;
+  if (have.has(h.id) || blocked.includes(h.id) || /^(Coder Gautam|ThijmenVC|Turn It Up World|logo blocks|Pinoy Techie|MediaSmart|Norma Geli|Timeless Music|Timeless Hits)$/i.test(h.by) || /cuenta regresiva/i.test(h.title) || !/^[\w-]{11}$/.test(h.id) || !place || (!h.news && h.watching < MIN_WATCHING) || (!h.station && !topic.test(h.title)) || no.test(h.title + ' ' + h.by)) continue;
   if ((!h.news && keep.filter((s) => s.v && s.p === place).length >= PER_PLACE) || keep.some((s) => s.n === h.by)) continue;
   const r = await check(h.id); if (r.state !== 'live' || r.embed === false) continue;
   const at = keep.findLastIndex((s) => s.p === place);
