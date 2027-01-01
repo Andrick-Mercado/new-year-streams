@@ -47,21 +47,19 @@ body:not(.wall) .wo{display:none}.wall header svg{height:170px}.wall .head{displ
 <main>
 <section class="wo"><div class="bar" id="lay"></div><div id="wall"></div>
 <form class="bar" id="add"><input id="url" size="38" placeholder="Paste any YouTube live link" aria-label="YouTube link"><button>Add to wall</button><small id="msg" role="status"></small></form></section>
-<div class="bar" id="filt"></div><div class="list" id="list"></div>
+<p id="gone" class="wo" hidden><small></small> <button>Check them again</button></p><div class="bar" id="filt"></div><div class="list" id="list"></div>
 <h2>What is on, and what the storm stopped</h2>
 <ul class="notes"><li><b>Disneyland</b>Midnight fireworks were still planned as of this afternoon. The parade and outdoor shows were canceled.</li><li><b>Las Vegas</b>Eight minutes from nine rooftops at midnight. Unsafe weather could push it as late as 1 AM.</li><li><b>San Francisco</b>Embarcadero show at midnight, rain or shine.</li><li><b>Seattle</b>Space Needle light shows at 10, 10:30, 11 and 11:30 PM, then midnight fireworks.</li><li><b>San Diego</b>No midnight city show found. SeaWorld was listed for 9 PM and Legoland for 6:45 PM.</li><li><b>Los Angeles</b>Grand Park and Marina del Rey are canceled.</li></ul>
-<p><small>Checked the evening of December 31, 2026. Streams were found through listings, not watched, so some may be offline.</small></p>
+<p><small>Checked the evening of December 31, 2026. Streams that YouTube reports as ended or unavailable are taken off automatically.</small></p>
 </main>
 <script>{
 const WALL=true;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // v = YouTube video id, c = YouTube channel id (its current live stream), u = page that only opens in a tab
 const S=[
-{p:'Disneyland',n:'Magical Goth Vibes',t:'Disneyland New Year’s Eve 2027 countdown. Started around 5 PM.',v:'lP8PKMgHNHg'},
-{p:'Disneyland',n:'Tony o Tower',t:'New Year’s Eve at Disneyland. Started around 6 PM.',v:'sCX-Wradh7Q'},
-{p:'Disneyland',n:'Zip-a-Dee-Doo Doug',t:'New Year’s Eve hangout. Scheduled for 8 PM.',v:'iEN8UnkJEYc'},
-{p:'Disneyland',n:'PopsDisneyAdventures',t:'Rides and shows. Live this morning, may have ended.',v:'g3qRyrqm5gY'},
-{p:'Disneyland',n:'DonnieLand',t:'Disneyland with live chat, rides and music.',v:'w_8ka6ZpLvY'},
+{p:'Disneyland',n:'Magical Goth Vibes',t:'New Year’s Eve 2027 countdown and fireworks watch party. Live at 9:50 PM.',v:'lP8PKMgHNHg'},
+{p:'Disneyland',n:'Becky plus Eli',t:'Double New Year’s Eve countdown, Disneyland and California Adventure. Live at 9:50 PM.',v:'6OQisYm_h_k'},
+{p:'Disneyland',n:'DonnieLand',t:'Disneyland with live chat, rides and music. Live at 9:50 PM.',v:'z7h_FA6zrY8'},
 {p:'San Diego',n:'San Diego Web Cam',t:'Live city camera.',v:'edz0ux7JClE'},
 {p:'San Diego',n:'CBS 8 San Diego',t:'The station’s YouTube live stream, when it is on air.',c:'UCMscWako8oDvpdF4pppku-g'},
 {p:'San Diego',n:'NBC 7 San Diego',t:'The station’s YouTube live stream, when it is on air.',c:'UCUPU09hfdemclhLeO_ecgnA'},
@@ -71,39 +69,52 @@ const S=[
 {p:'Las Vegas',n:'Strip fireworks',t:'The midnight Strip stream picked by BNO News.',v:'4lfOxa43Wfk'},
 {p:'Las Vegas',n:'Strip cam, Sphere view',t:'Live camera over the Strip.',v:'i_zHnBgVPeQ'},
 {p:'Las Vegas',n:'Fremont Street cam',t:'Downtown Las Vegas camera.',v:'ZvYvZLfPatQ'},
+{p:'Las Vegas',n:'Sphere cam',t:'Live camera on the Sphere.',v:'5B61N_VAA9U'},
+{p:'Las Vegas',n:'Strip skyline and airport',t:'Live view of the Strip from the airport.',v:'iIUCaiiMmNs'},
+{p:'Las Vegas',n:'KTNV 13 Las Vegas',t:'Local ABC station, live news.',v:'xliFgAuk4dU'},
 {p:'Las Vegas',n:'City of Las Vegas TV',t:'The city announced live fireworks coverage here.',u:'https://www.youtube.com/@CityofLasVegasTV'},
 {p:'Las Vegas',n:'Watch The Sphere',t:'Unofficial 24-hour Sphere feed.',u:'https://www.youtube.com/@WatchTheSphere/live'},
 {p:'San Francisco',n:'KRON4 New Year’s Live',t:'From 11:30 PM, fireworks at midnight. Plays on KRON4’s own site.',u:'https://www.kron4.com/watch-kron4-news-online/'},
 {p:'Seattle',n:'KING 5, Space Needle',t:'From 11:30 PM, fireworks at midnight. Plays on KING 5’s own site.',u:'https://www.king5.com/watch'}];
 S.forEach(s=>s.id=s.v||s.c||s.u);
 const link=s=>s.u||(s.v?'https://www.youtube.com/watch?v='+s.v:'https://www.youtube.com/channel/'+s.c+'/live');
-let st={on:['lP8PKMgHNHg','EpjIQF52RIk','edz0ux7JClE','dCW-fYcpqf4'],lay:'2',main:'lP8PKMgHNHg',aud:'',mine:[]},place='All';
-if(WALL){if(matchMedia('(max-width:700px)').matches)st.on=[st.main];try{Object.assign(st,JSON.parse(localStorage.nye27||'{}'))}catch{}S.push(...st.mine)}
-const save=()=>{try{localStorage.nye27=JSON.stringify(st)}catch{}};
+let st={on:S.filter(s=>!s.u).map(s=>s.id),lay:'3',main:'lP8PKMgHNHg',aud:'',mine:[]},place='All';
+if(WALL){try{Object.assign(st,JSON.parse(localStorage.newYearWall||'{}'))}catch{}S.push(...st.mine)}
+const save=()=>{try{localStorage.newYearWall=JSON.stringify({...st,on:[...st.on,...dead.keys()]})}catch{}};
 const places=['All',...new Set(S.map(s=>s.p))];
 function list(){
  $('filt').innerHTML=places.map(p=>`<button data-p="${esc(p)}" aria-pressed="${p===place}">${esc(p)}</button>`).join('');
- $('list').innerHTML=S.filter(s=>place==='All'||s.p===place).map(s=>`<article class="card"><p>${esc(s.p)}</p><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="row">${WALL&&!s.u?`<button data-id="${esc(s.id)}" aria-pressed="${st.on.includes(s.id)}">${st.on.includes(s.id)?'On the wall':'Add to wall'}</button>`:''}<a class="go ${WALL&&!s.u?'plain':''}" href="${esc(link(s))}" target="_blank" rel="noopener">${/youtube/.test(link(s))?'Open on YouTube':'Open live page'}</a><button data-s="${esc(s.id)}" aria-label="Share ${esc(s.n)}">Share</button></div></article>`).join('');
+ $('list').innerHTML=S.filter(s=>!dead.has(s.id)&&(place==='All'||s.p===place)).map(s=>`<article class="card"><p>${esc(s.p)}</p><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="row">${WALL&&!s.u?`<button data-id="${esc(s.id)}" aria-pressed="${st.on.includes(s.id)}">${st.on.includes(s.id)?'On the wall':'Add to wall'}</button>`:''}<a class="go ${WALL&&!s.u?'plain':''}" href="${esc(link(s))}" target="_blank" rel="noopener">${/youtube/.test(link(s))?'Open on YouTube':'Open live page'}</a><button data-s="${esc(s.id)}" aria-label="Share ${esc(s.n)}">Share</button></div></article>`).join('');
 }
 $('filt').onclick=e=>{const b=e.target.closest('button');if(b){place=b.dataset.p;list()}};
-const tiles={};
+const tiles={},players={},dead=new Map();
 async function share(title,url,b){
  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title,url});
  else{await navigator.clipboard.writeText(url);const t=b.textContent;if(t!=='Link copied'){b.textContent='Link copied';setTimeout(()=>b.textContent=t,1500)}}}catch{}
 }
 const src=s=>{const q='autoplay=1&mute=1&playsinline=1&enablejsapi=1&rel=0&origin='+encodeURIComponent(location.origin);return s.v?`https://www.youtube.com/embed/${s.v}?${q}`:`https://www.youtube.com/embed/live_stream?channel=${s.c}&${q}`};
 const cmd=(id,f)=>tiles[id]?.querySelector('iframe').contentWindow?.postMessage(JSON.stringify({event:'command',func:f,args:[]}),'https://www.youtube.com');
+// Takes a stream off when YouTube says it cannot play here or is a recording. A scheduled one never starts playing, so it stays.
+function watch(id){if(!window.YT?.Player||players[id]||!tiles[id])return;
+ players[id]=new YT.Player(tiles[id].querySelector('iframe'),{events:{onError:e=>drop(id,[101,150].includes(e.data)?'cannot be embedded':'unavailable',e.data)}})}
+function drop(id,why,code){if(!tiles[id]||code===5||code===153)return;dead.set(id,why);st.on=st.on.filter(x=>x!==id);wall()}
+const strikes={};
+setInterval(()=>{for(const id in players){let d,t;try{d=players[id].getVideoData();t=players[id].getPlayerState()}catch{continue}
+ strikes[id]=d?.video_id&&d.isLive===false&&(t===1||t===0)?(strikes[id]||0)+1:0;if(strikes[id]>=3)drop(id,'no longer live')}},3000);
+window.onYouTubeIframeAPIReady=()=>{for(const id in tiles)watch(id)};
+function gone(){$('gone').hidden=!dead.size;$('gone').firstChild.textContent='Taken off: '+[...dead].map(([id,w])=>S.find(s=>s.id===id).n+' ('+w+')').join(', ')+'.'}
+$('gone').onclick=e=>{if(e.target.tagName!=='BUTTON')return;st.on.push(...dead.keys());dead.clear();for(const k in strikes)delete strikes[k];wall()};
 function wall(){
  // tiles are never moved in the DOM: moving an iframe restarts its video
  st.on=st.on.filter(id=>S.some(s=>s.id===id));if(!st.on.includes(st.main))st.main=st.on[0]||'';if(!st.on.includes(st.aud))st.aud='';
- for(const id in tiles)if(!st.on.includes(id)){tiles[id].remove();delete tiles[id]}
+ for(const id in tiles)if(!st.on.includes(id)){tiles[id].remove();delete tiles[id];delete players[id]}
  for(const id of st.on)if(!tiles[id]){const s=S.find(x=>x.id===id),d=document.createElement('div');d.className='tile';
   d.innerHTML=`<iframe title="${esc(s.n)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div><b>${esc(s.n)}</b><button data-a="aud">Sound</button><button data-a="main">Big</button><button data-a="load">Reload</button><button data-a="off" aria-label="Remove ${esc(s.n)}">Remove</button></div>`;
-  d.dataset.id=id;d.querySelector('iframe').src=src(s);tiles[id]=d;$('wall').append(d)}
+  d.dataset.id=id;d.querySelector('iframe').src=src(s);tiles[id]=d;$('wall').append(d);watch(id)}
  for(const id in tiles){const d=tiles[id];d.classList.toggle('aud',id===st.aud);d.classList.toggle('main',id===st.main);d.querySelector('[data-a=aud]').setAttribute('aria-pressed',id===st.aud)}
  $('wall').className=st.lay==='focus'?'focus':'';$('wall').style.setProperty('--c',st.lay==='focus'?4:st.lay);
  $('lay').innerHTML=[['1','One column'],['2','Two across'],['3','Three across'],['4','Four across'],['focus','One big']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${st.lay===k}">${n}</button>`).join('')+'<button data-l="full">Full screen</button><button data-l="mute">Mute all</button><button data-l="share">Share this page</button>';
- save();list();
+ gone();save();list();
 }
 const sound=()=>{for(const id in tiles)cmd(id,id===st.aud?'unMute':'mute')};
 if(WALL){document.body.classList.add('wall');st.aud='';
@@ -115,7 +126,7 @@ if(WALL){document.body.classList.add('wall');st.aud='';
   if(!v&&!c){$('msg').textContent='That link has no video in it. Open the stream and copy its watch link.';return}
   const id=v||c;if(!S.some(s=>s.id===id)){const s={p:'Added by you',n:'Added stream '+(st.mine.length+1),t:u,v,c,id};S.push(s);st.mine.push(s);if(!places.includes(s.p))places.push(s.p)}
   if(!st.on.includes(id))st.on.push(id);$('url').value='';$('msg').textContent='Added.';wall()};
- wall()}else list();
+ wall();const a=document.createElement('script');a.src='https://www.youtube.com/iframe_api';document.head.append(a)}else list();
 const end=Date.UTC(2027,0,1,8);
 function tick(){const d=Math.ceil((end-Date.now())/1e3),z=n=>String(n).padStart(2,'0');
  if(d>0){$('clock').textContent=z(d/3600|0)+':'+z((d%3600)/60|0)+':'+z(d%60);$('next').textContent=d<=1800?'until midnight Pacific. Switch to your midnight stream now.':'until midnight Pacific. KRON4 and KING 5 start at 11:30 PM.'}
