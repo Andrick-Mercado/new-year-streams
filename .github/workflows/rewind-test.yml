@@ -1,0 +1,21 @@
+name: Rewind test
+on:
+  push:
+    branches: [ rewind-test ]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/t && cd /tmp/t && npm init -y >/dev/null && npm i playwright-core@1 >/dev/null
+          cp "$GITHUB_WORKSPACE/rewind-test.cjs" . && mkdir out
+          (cd "$GITHUB_WORKSPACE" && python3 -m http.server 8040 >/dev/null 2>&1 &)
+          sleep 1; timeout 420 xvfb-run -a node rewind-test.cjs > out/log.txt 2>&1 || true
+      - run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout -q --orphan rewind-result && git rm -rfq . && cp /tmp/t/out/* . && git add -A && git commit -qm result && git push -qf origin rewind-result
