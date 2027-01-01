@@ -1,0 +1,636 @@
+{
+ "checked": "2027-01-01T09:56:36.198Z",
+ "removed": [],
+ "added": [
+  "Cam Nomad | 🔴🅻🅸🆅🅴🔴Famous USA Cities Webcam Tour 🇺🇸🏙️Las Vegas NYC Miami🗺️Hollywood🌃24/7 Stream of American Life🚕 | 77"
+ ],
+ "streams": [
+  {
+   "name": "KING 5 Seattle",
+   "id": "SO1M4XmBlLA",
+   "state": "unknown",
+   "play": "LOGIN_REQUIRED",
+   "title": "",
+   "date": "",
+   "views": ""
+  },
+  {
+   "name": "ABC7 Los Angeles",
+   "id": "s3iVFJoxrYc",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: ABC7 Eyewitness News",
+   "date": "Started streaming on Dec 13, 2024",
+   "views": "154 watching now"
+  },
+  {
+   "name": "FOX 11 Los Angeles",
+   "id": "8u8pQ_uLGjo",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "date": "Started streaming on Dec 18, 2025",
+   "views": "108 watching now"
+  },
+  {
+   "name": "FOX 13 Seattle",
+   "id": "BZ2eIuu0m_k",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE NEWS: FOX LOCAL Seattle 24/7 Live Stream",
+   "date": "Started streaming on Jan 5, 2026",
+   "views": "90 watching now"
+  },
+  {
+   "name": "KTVU FOX 2 San Francisco",
+   "id": "rM8rkzxKZRs",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "date": "Started streaming on Dec 18, 2025",
+   "views": "84 watching now"
+  },
+  {
+   "name": "CBS 8 San Diego",
+   "id": "hsSCyjJZxig",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE RADAR | Tracking rain and snow across Southern California",
+   "date": "Started streaming 9 hours ago",
+   "views": "61 watching now"
+  },
+  {
+   "name": "ABC7 News Bay Area",
+   "id": "YUJl2vWNsWU",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: ABC7 News",
+   "date": "Started streaming on Dec 13, 2024",
+   "views": "39 watching now"
+  },
+  {
+   "name": "KOMO 4 Seattle",
+   "id": "PqMc7WOBVJs",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: KOMO 4 News",
+   "date": "Started streaming on Sep 18, 2026",
+   "views": "27 watching now"
+  },
+  {
+   "name": "KTNV 13 Las Vegas",
+   "id": "xliFgAuk4dU",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Las Vegas Channel 13 Nevada News and Weather",
+   "date": "Started streaming on Nov 2, 2026",
+   "views": "13 watching now"
+  },
+  {
+   "name": "ABC 10 News",
+   "id": "lPoXur0iIzg",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "ABC 10 Live News and Weather | KGTV",
+   "date": "Started streaming on Oct 28, 2026",
+   "views": "11 watching now"
+  },
+  {
+   "name": "City of Las Vegas TV",
+   "id": "T9me0N2i2M4",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Las Vegas City Hall Roof Cam- Live",
+   "date": "Started streaming on Oct 5, 2026",
+   "views": "9 watching now"
+  },
+  {
+   "name": "KOIN 6",
+   "id": "-CXU5UhysBE",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Oregon's Mt. Hood Territory",
+   "date": "Started streaming on Mar 24, 2026",
+   "views": "7 watching now"
+  },
+  {
+   "name": "NDTV World",
+   "id": "4lfOxa43Wfk",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: Las Vegas Fireworks 2027 | New Year's Eve On The Strip",
+   "date": "Started streaming 3 hours ago",
+   "views": "7 watching now"
+  },
+  {
+   "name": "Anna Banana & Miguel",
+   "id": "FT5WMOo423c",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴LIVE: New Year's Eve Las Vegas Strip | MASSIVE Crowds of Party People | WILD Midnight Fireworks",
+   "date": "Started streaming 7 hours ago",
+   "views": "1,368 watching now"
+  },
+  {
+   "name": "spaceneedlelive",
+   "id": "G7wpfFu-ttw",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 Space Needle LIVE | Happy New Year 2027 from Seattle ✨ 24/7 Skyline Cam",
+   "date": "Started streaming on Dec 23, 2026",
+   "views": "589 watching now"
+  },
+  {
+   "name": "aaronj",
+   "id": "j2fGxsuKgTo",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: Disneyland New Year's Eve 2026/2027 Countdown and Fireworks",
+   "date": "Started streaming 5 hours ago",
+   "views": "565 watching now"
+  },
+  {
+   "name": "Venice Beach cam",
+   "id": "EO_1LWqsCNE",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 Los Angeles Live Cam · Venice Beach · Venice V Hotel · Live Camera Stream",
+   "date": "Started streaming on Feb 13, 2026",
+   "views": "546 watching now"
+  },
+  {
+   "name": "Kevin Sue Magic",
+   "id": "Gsbt4SJl3ng",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 LIVE – Disneyland  |  (Thunderstorm) New Year’s Party!",
+   "date": "Started streaming 6 hours ago",
+   "views": "465 watching now"
+  },
+  {
+   "name": "Popescu Family Adventures",
+   "id": "mZoFTsnXU_0",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 Disneyland NYE Livestream!   🎆✨ NYE Fireworks, Holiday Parade, Lightning Lane & Carnation Cafe",
+   "date": "Started streaming 11 hours ago",
+   "views": "362 watching now"
+  },
+  {
+   "name": "Magical Goth Vibes",
+   "id": "lP8PKMgHNHg",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 LIVE: Disneyland New Year's Eve! 2027 Countdown! MUST WATCH PARTY & FIREWORKS! #live",
+   "date": "Started streaming 8 hours ago",
+   "views": "356 watching now"
+  },
+  {
+   "name": "Josh The Non Alcoholic",
+   "id": "wEAUJxPDS_g",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "San Francisco Fireworks Watch LIVE 🎆 New Year’s Eve 2026 → 2027 | Ocean Beach 4K",
+   "date": "Started streaming 6 hours ago",
+   "views": "156 watching now"
+  },
+  {
+   "name": "Window 2 Vegas",
+   "id": "1-A7mdh74E0",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 Las Vegas Sphere LIVE | New Year’s Eve 2026–2027 Midnight Countdown",
+   "date": "Started streaming 4 hours ago",
+   "views": "104 watching now"
+  },
+  {
+   "name": "Bay view cam",
+   "id": "BSWhGNXxT9A",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 Mersea Restaurant LIVE Bay View · San Francisco Skyline, Golden Gate & Luxury Waterfront 🌉",
+   "date": "Started streaming on Jun 8, 2025",
+   "views": "78 watching now"
+  },
+  {
+   "name": "Downtown LA skyline",
+   "id": "5OQkDgsIhHk",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Downtown Los Angeles 57th Floor Live 24/7 | 4K Skyline Cam, Sunsets & City Lights",
+   "date": "Started streaming on Nov 15, 2026",
+   "views": "82 watching now"
+  },
+  {
+   "name": "San Diego Web Cam",
+   "id": "edz0ux7JClE",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "San Diego Web Cam Live (Rotating/Switched Feed) 4K",
+   "date": "Started streaming on Apr 26, 2024",
+   "views": "69 watching now"
+  },
+  {
+   "name": "Magnetic Hideaways",
+   "id": "-LZSUutYgUo",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🛑LIVE New Year Countdown 2027 WEST COAST (PST) | Hollywood Hills Fireworks & Celebration",
+   "date": "Started streaming 8 hours ago",
+   "views": "77 watching now"
+  },
+  {
+   "name": "DTLA Live Feed",
+   "id": "ZNGJLJaoyTU",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 LIVE: - FIREWORKS HNY Downtown Los Angeles | DTLA Skyline Cam (12/31/26)",
+   "date": "Started streaming 5 hours ago",
+   "views": "68 watching now"
+  },
+  {
+   "name": "Strip cam, Sphere view",
+   "id": "i_zHnBgVPeQ",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE: Las Vegas Strip Stream | Real-Time View",
+   "date": "Started streaming on Dec 14, 2026",
+   "views": "43 watching now"
+  },
+  {
+   "name": "Strip skyline and airport",
+   "id": "iIUCaiiMmNs",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "OFFICIAL LAS Vegas Airport LIVE Camera: Departures, Arrivals, and the Strip - All in One!",
+   "date": "Started streaming on Jul 10, 2026",
+   "views": "35 watching now"
+  },
+  {
+   "name": "Bay Bridge cam",
+   "id": "CXYr04BWvmc",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
+   "date": "Started streaming on Aug 7, 2025",
+   "views": "34 watching now"
+  },
+  {
+   "name": "Van86",
+   "id": "RcTEo26bCNI",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "LIVE | Canada Vancouver New Year Countdown 2027 | Fireworks | GMT-7 UTC-7",
+   "date": "Started streaming 6 hours ago",
+   "views": "25 watching now"
+  },
+  {
+   "name": "Sphere cam",
+   "id": "5B61N_VAA9U",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Watch The Sphere - Live! Now! - Also Archived in 12 Hour Segments",
+   "date": "Started streaming 7 hours ago",
+   "views": "21 watching now"
+  },
+  {
+   "name": "Oceanside Rooftop Bar cam",
+   "id": "cvP_F-c2Upw",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "The Rooftop Bar | Oceanside, CA | San Diego Web Cam",
+   "date": "Started streaming on Aug 29, 2025",
+   "views": "11 watching now"
+  },
+  {
+   "name": "Shelter Island cam",
+   "id": "OUB8NDFSmFI",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "San Diego Shelter Island Live Web Cam 4K",
+   "date": "Started streaming on Sep 27, 2022",
+   "views": "5 watching now"
+  },
+  {
+   "name": "Harbor Island cam",
+   "id": "fc58f5x18-w",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "San Diego Harbor Island (S) Live Web Cam 4K",
+   "date": "Started streaming on Sep 4, 2025",
+   "views": "6 watching now"
+  },
+  {
+   "name": "Treasure Island cam",
+   "id": "_VqvVJfmyfs",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "Treasure Island, California Live Cam | 24/7 Stream",
+   "date": "Started streaming on Aug 18, 2025",
+   "views": "6 watching now"
+  },
+  {
+   "name": "Fremont Street cam",
+   "id": "ZvYvZLfPatQ",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "24/7 LIVE CAM on FREMONT STREET ◆ Fremont Music ◆ Fremont Street Experience In DOWNTOWN LAS VEGAS!",
+   "date": "Started streaming on Jan 10, 2026",
+   "views": "6 watching now"
+  },
+  {
+   "name": "Ocean Beach cam",
+   "id": "1SbYsth6VQY",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴Ocean Beach - San Diego, California - Live Cam",
+   "date": "Started streaming on Aug 22, 2026",
+   "views": "2 watching now"
+  },
+  {
+   "name": "SF Through My Lens",
+   "id": "UOXpCimSX_A",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴 LIVE: San Francisco New Year's Eve Fireworks 2027 🎆 | Embarcadero Waterfront #live ",
+   "date": "Started streaming 2 hours ago",
+   "views": "3 watching now"
+  },
+  {
+   "name": "Cam Nomad",
+   "id": "pisk_b_LjBU",
+   "state": "live",
+   "play": "LOGIN_REQUIRED",
+   "title": "🔴🅻🅸🆅🅴🔴Famous USA Cities Webcam Tour 🇺🇸🏙️Las Vegas NYC Miami🗺️Hollywood🌃24/7 Stream of American Life🚕",
+   "date": "Started streaming on Apr 28, 2026",
+   "views": "82 watching now"
+  }
+ ],
+ "found": {
+  "Disneyland New Year's Eve live": [
+   "lP8PKMgHNHg | 314 | Magical Goth Vibes | 🔴 LIVE: Disneyland New Year's Eve! 2027 Countdown! MUST WATCH PARTY & FIREWORKS! #live",
+   "Gsbt4SJl3ng | 492 | Kevin Sue Magic | 🔴 LIVE – Disneyland  |  (Thunderstorm) New Year’s Party!",
+   "j2fGxsuKgTo | 581 | aaronj | LIVE: Disneyland New Year's Eve 2026/2027 Countdown and Fireworks",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "6x1IrXHMzZQ | 10 | WDW Today | 🔴 Disney New Year's Eve LIVE | Ring in 2027 with Magical Views and Fireworks!",
+   "ZPHkv1iOqR8 | 13 | Magical Escapes | Happy New Year! Disney LIVE Countdown 🎉 2027 Magic Kingdom Music & Ambience",
+   "SvbOkjNK9BU | 773 | CNBC-TV18 | New Year Eve LIVE: New Year 2027 Celebrations | NYE Colorful Fireworks From Sydney To New York |N18G",
+   "9PPI4-hcWd8 | 165 | MIRROR NOW | New Year 2027 LIVE: Fireworks Across the World as Countries Welcome 2027 | New Year Fireworks LIVE",
+   "M23VNlMeKeM | 3 | The Kingdom View | 🔴 LIVE Happy New Year 2027 at Disneyland 🎆 Magical Disney Orchestral Ambience & Fireworks",
+   "aFjolKLk0fQ | 1064 | Timeless Music | 🔴 TOKYO New Year 2027 LIVE 💥 Tokyo New Year’s Eve Fireworks 🇯🇵 Japan New Years Eve 2027",
+   "mZoFTsnXU_0 | 360 | Popescu Family Adventures | 🔴 Disneyland NYE Livestream!   🎆✨ NYE Fireworks, Holiday Parade, Lightning Lane & Carnation Cafe",
+   "LYR3_QVCjtI | 1660 | Timeless Music | New Year Fireworks Around The World 💥 New Years Eve Fireworks Show 🪩 New Years Eve Countdown 2027"
+  ],
+  "Disneyland fireworks live": [
+   "Gsbt4SJl3ng | 492 | Kevin Sue Magic | 🔴 LIVE – Disneyland  |  (Thunderstorm) New Year’s Party!",
+   "lP8PKMgHNHg | 314 | Magical Goth Vibes | 🔴 LIVE: Disneyland New Year's Eve! 2027 Countdown! MUST WATCH PARTY & FIREWORKS! #live",
+   "j2fGxsuKgTo | 581 | aaronj | LIVE: Disneyland New Year's Eve 2026/2027 Countdown and Fireworks",
+   "6x1IrXHMzZQ | 10 | WDW Today | 🔴 Disney New Year's Eve LIVE | Ring in 2027 with Magical Views and Fireworks!",
+   "ZPHkv1iOqR8 | 13 | Magical Escapes | Happy New Year! Disney LIVE Countdown 🎉 2027 Magic Kingdom Music & Ambience",
+   "9PPI4-hcWd8 | 165 | MIRROR NOW | New Year 2027 LIVE: Fireworks Across the World as Countries Welcome 2027 | New Year Fireworks LIVE",
+   "t6e1xHNw6og | 2417 | Timeless Hits | 🔴 Paris New Year 2027 LIVE 🇫🇷 France New Year’s Eve Countdown 🎆 Fireworks Show | Nouvel An",
+   "aFjolKLk0fQ | 1064 | Timeless Music | 🔴 TOKYO New Year 2027 LIVE 💥 Tokyo New Year’s Eve Fireworks 🇯🇵 Japan New Years Eve 2027",
+   "3x2kkvykdco | 609 | Livestream Events | New Year 2027 Live - New Year Fireworks Around The World",
+   "p7hwg9Jbvoo | 626 | Coder Gautam | Alaska New Year Countdown 2027 LIVE 🎆 Anchorage & Fairbanks | AKST",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "mZoFTsnXU_0 | 360 | Popescu Family Adventures | 🔴 Disneyland NYE Livestream!   🎆✨ NYE Fireworks, Holiday Parade, Lightning Lane & Carnation Cafe"
+  ],
+  "San Diego New Year's Eve live": [
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "wEAUJxPDS_g | 155 | Josh The Non Alcoholic | San Francisco Fireworks Watch LIVE 🎆 New Year’s Eve 2026 → 2027 | Ocean Beach 4K",
+   "hLJcoWuwiXo | 1254 | LiveNOW from FOX | WATCH LIVE: New Year's Eve fireworks around the World, Times Square NYE ball drop & more",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "DKTpUdt7ezU | 212 | logo blocks | CALIFORNIA NEW YEARS 2027 COUNTDOWN LIVE🔴 24/7 & PST Time zone New Year Countdown!",
+   "ZuXCBVSQqBk | 197 | Hook Global | NYC Ball Drop 2027 LIVE: The World's Biggest New Year Countdown Begins",
+   "FMI0DknFrm4 | 1882 | CNBC-TV18 | WATCH LIVE: New Year's Eve Times Square Celebration To Ring in 2027 Kicks Off | NYE Ball Drop | N18G",
+   "AQAOpeYFtyo | 214 | MitBlade | 2027 New Year's Eve Countdown LIVE | Pacific Time (PST)",
+   "ohEi5upUC5U | 23375 | Timeless Music | 🔴 LIVE NYC New Year's Eve 2027 Times Square Ball Drop & Time Square New Year's Countdown 2027",
+   "j7wSe7O4ka4 | 122 | Timeless Music | 🔴 LIVE NYC New Year's Eve 2027 Times Square Ball Drop & Time Square New Year's Countdown 2027",
+   "Qc9xOzztjeM | 1150 | Ballistic Live | USA 2027 Countdown 🎇 New Year Countdown 🎇 EST, CST, MST, PST",
+   "-LZSUutYgUo | 65 | Magnetic Hideaways | 🛑LIVE New Year Countdown 2027 WEST COAST (PST) | Hollywood Hills Fireworks & Celebration"
+  ],
+  "San Diego live cam": [
+   "edz0ux7JClE | 77 | San Diego Web Cam | San Diego Web Cam Live (Rotating/Switched Feed) 4K",
+   "iaBfYxbmwXA | 8 | San Diego Web Cam | San Diego Harbor Island Live Web Cam 4K",
+   "OUB8NDFSmFI | 5 | San Diego Web Cam | San Diego Shelter Island Live Web Cam 4K",
+   "1SbYsth6VQY | 5 | Earth Watch Live | 🔴Ocean Beach - San Diego, California - Live Cam",
+   "cvP_F-c2Upw | 12 | San Diego Web Cam | The Rooftop Bar | Oceanside, CA | San Diego Web Cam",
+   "fc58f5x18-w | 5 | San Diego Web Cam | San Diego Harbor Island (S) Live Web Cam 4K",
+   "OAk3giBu5_k | 1 | San Diego Web Cam | San Diego Bay East | San Diego Web Cam",
+   "ct7IRmzDggk | 2 | San Diego Web Cam | San Diego Shelter Island (N) Live Web Cam",
+   "dyX57HKeckg | 3 | Earth Watch Live | 🔴Carlsbad Beach - San Diego, California - Live Cam",
+   "UnTDO-7BV1k | 5 | San Diego Web Cam | Shelter Island Pier | San Diego Web Cam",
+   "Hs1bzxJe-oc | 3 | Earth Watch Live | 🔴La Jolla Beach - San Diego, California - Live Cam",
+   "OYqo4dqYjh0 | 2 | San Diego Web Cam | The Rooftop Bar (Fixed Wide West) | Oceanside, CA | San Diego Web Cam"
+  ],
+  "Las Vegas New Year's Eve fireworks live": [
+   "MRGDblvE_v0 | 6 | moneycontrol | LAS VEGAS NEW YEAR 2027 LIVE: Full Midnight Fireworks Show in Las Vegas | Breaking News | N18G",
+   "6O3UmGbWocc | 1361 | Timeless Music | 🔴 Las Vegas New Year 2027 LIVE 🎆 Vegas Strip Fireworks Show | New Year’s Eve Celebration",
+   "CaNhHQ14WNs | 29 | CNN-News18 | LIVE: Happy New Year 2027! Las Vegas Lights Up The Sky With Dazzling Fireworks | News18",
+   "FT5WMOo423c | 1292 | Anna Banana & Miguel | 🔴LIVE: New Year's Eve Las Vegas Strip | MASSIVE Crowds of Party People | WILD Midnight Fireworks",
+   "bXkCVXV1uC4 | 17 | Watchers Club | LIVE Las Vegas New Year 2027 Fireworks & Countdown 🔴 Las Vegas Strip | Happy New Year 🇺🇸",
+   "SdZ_vyel6fI | 172 | Coder Gautam | Las Vegas New Year Countdown 2027 LIVE 🎆 Nevada | Animated Fireworks",
+   "id1Fy11TmcM | 3 | Times Now World | New Year 2027 LIVE: Fireworks Around the World | Global Countdown From Auckland to Las Vegas",
+   "4lfOxa43Wfk | 7 | NDTV World | LIVE: Las Vegas Fireworks 2027 | New Year's Eve On The Strip",
+   "u9KRFh_uoLQ | 18 | Hook Global | New Year 2027 LIVE: Las Vegas Goes All Out To Welcome 2027",
+   "hLJcoWuwiXo | 1254 | LiveNOW from FOX | WATCH LIVE: New Year's Eve fireworks around the World, Times Square NYE ball drop & more",
+   "SvbOkjNK9BU | 773 | CNBC-TV18 | New Year Eve LIVE: New Year 2027 Celebrations | NYE Colorful Fireworks From Sydney To New York |N18G",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square"
+  ],
+  "Las Vegas Strip live": [
+   "FT5WMOo423c | 1292 | Anna Banana & Miguel | 🔴LIVE: New Year's Eve Las Vegas Strip | MASSIVE Crowds of Party People | WILD Midnight Fireworks",
+   "MRGDblvE_v0 | 6 | moneycontrol | LAS VEGAS NEW YEAR 2027 LIVE: Full Midnight Fireworks Show in Las Vegas | Breaking News | N18G",
+   "6O3UmGbWocc | 1361 | Timeless Music | 🔴 Las Vegas New Year 2027 LIVE 🎆 Vegas Strip Fireworks Show | New Year’s Eve Celebration",
+   "gDcfh-Wm0xE | 198 | Justin Clouse | FREMONT STREET / Downtown Las VEGAS - Walking The Fremont Street Experience | 4K UHD (Replay)",
+   "u9KRFh_uoLQ | 18 | Hook Global | New Year 2027 LIVE: Las Vegas Goes All Out To Welcome 2027",
+   "i_zHnBgVPeQ | 50 | LV Strip Cam | LIVE: Las Vegas Strip Stream | Real-Time View",
+   "V7_orOtu-oo | 150 | Flightradar24 | LAS Vegas Airport LIVE 24/7 with views of 26R & 26L",
+   "bXkCVXV1uC4 | 17 | Watchers Club | LIVE Las Vegas New Year 2027 Fireworks & Countdown 🔴 Las Vegas Strip | Happy New Year 🇺🇸",
+   "4lfOxa43Wfk | 7 | NDTV World | LIVE: Las Vegas Fireworks 2027 | New Year's Eve On The Strip",
+   "kEh2ZO8MZP0 | 31 | HaydenTV | 🔴LIVE! LAS VEGAS STRIP! HAPPY NEW YEARS! #livestream #irl #newyears #lasvegas",
+   "iIUCaiiMmNs | 35 | LAS Vegas Airport LIVE | OFFICIAL LAS Vegas Airport LIVE Camera: Departures, Arrivals, and the Strip - All in One!",
+   "TKFGGr8UpaU | 1 | AE Signage | Las Vegas: Aerie View Live"
+  ],
+  "San Francisco New Year's Eve fireworks live": [
+   "wEAUJxPDS_g | 155 | Josh The Non Alcoholic | San Francisco Fireworks Watch LIVE 🎆 New Year’s Eve 2026 → 2027 | Ocean Beach 4K",
+   "UOXpCimSX_A | 3 | SF Through My Lens | 🔴 LIVE: San Francisco New Year's Eve Fireworks 2027 🎆 | Embarcadero Waterfront #live ",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "hLJcoWuwiXo | 1254 | LiveNOW from FOX | WATCH LIVE: New Year's Eve fireworks around the World, Times Square NYE ball drop & more",
+   "SvbOkjNK9BU | 773 | CNBC-TV18 | New Year Eve LIVE: New Year 2027 Celebrations | NYE Colorful Fireworks From Sydney To New York |N18G",
+   "LYR3_QVCjtI | 1660 | Timeless Music | New Year Fireworks Around The World 💥 New Years Eve Fireworks Show 🪩 New Years Eve Countdown 2027",
+   "3x2kkvykdco | 609 | Livestream Events | New Year 2027 Live - New Year Fireworks Around The World",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "FMI0DknFrm4 | 1882 | CNBC-TV18 | WATCH LIVE: New Year's Eve Times Square Celebration To Ring in 2027 Kicks Off | NYE Ball Drop | N18G",
+   "0Vf-I9I2VKA | 38 | CNN-News18 | Australia Rings in 2027 LIVE: Sydney Harbour Set for Massive New Year's Eve Fireworks | N18G",
+   "8N6qn3EIGQs | 22 | Times Now | Live: Spectacular Fireworks Light Up The World, Non-Stop Coverage From Auckland To Times Square",
+   "0zc7mANXlVg | 161 | CNBC-TV18 | Times Square NYE 2027 LIVE: New Year’s Eve Ball Drop in Times Square, New York City | Mamdani | N18G"
+  ],
+  "Seattle Space Needle New Year's live": [
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "G7wpfFu-ttw | 597 | spaceneedlelive | 🔴 Space Needle LIVE | Happy New Year 2027 from Seattle ✨ 24/7 Skyline Cam",
+   "AQAOpeYFtyo | 214 | MitBlade | 2027 New Year's Eve Countdown LIVE | Pacific Time (PST)",
+   "-zSDBNeZF6E | 5 | “Ryan Ramirez | Strike First 2A” | 🔴 Seattle LIVE After Midnight | NYE 2027 After Party, City Sounds & Crime Talk",
+   "p7hwg9Jbvoo | 626 | Coder Gautam | Alaska New Year Countdown 2027 LIVE 🎆 Anchorage & Fairbanks | AKST",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "h9H3T_x2ovo | 71 | Pak Weather Live | New York New Year Fireworks 2027 🎆 | NYC Skyline & Statue of Liberty Fireworks Show",
+   "aFjolKLk0fQ | 1064 | Timeless Music | 🔴 TOKYO New Year 2027 LIVE 💥 Tokyo New Year’s Eve Fireworks 🇯🇵 Japan New Years Eve 2027",
+   "3x2kkvykdco | 609 | Livestream Events | New Year 2027 Live - New Year Fireworks Around The World",
+   "Qc9xOzztjeM | 1150 | Ballistic Live | USA 2027 Countdown 🎇 New Year Countdown 🎇 EST, CST, MST, PST",
+   "j7wSe7O4ka4 | 122 | Timeless Music | 🔴 LIVE NYC New Year's Eve 2027 Times Square Ball Drop & Time Square New Year's Countdown 2027",
+   "ZuXCBVSQqBk | 197 | Hook Global | NYC Ball Drop 2027 LIVE: The World's Biggest New Year Countdown Begins"
+  ],
+  "Los Angeles New Year's Eve live": [
+   "ZuXCBVSQqBk | 197 | Hook Global | NYC Ball Drop 2027 LIVE: The World's Biggest New Year Countdown Begins",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "hLJcoWuwiXo | 1254 | LiveNOW from FOX | WATCH LIVE: New Year's Eve fireworks around the World, Times Square NYE ball drop & more",
+   "ZNGJLJaoyTU | 70 | DTLA Live Feed | 🔴 LIVE: - FIREWORKS HNY Downtown Los Angeles | DTLA Skyline Cam (12/31/26)",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "FT5WMOo423c | 1292 | Anna Banana & Miguel | 🔴LIVE: New Year's Eve Las Vegas Strip | MASSIVE Crowds of Party People | WILD Midnight Fireworks",
+   "RCj7v_0nIiw | 6 | Timeless Music | 🔴 Los Angeles New Year 2027 LIVE 🎆 Hollywood Fireworks Show | LA New Year’s Celebration",
+   "AQAOpeYFtyo | 214 | MitBlade | 2027 New Year's Eve Countdown LIVE | Pacific Time (PST)",
+   "CaNhHQ14WNs | 29 | CNN-News18 | LIVE: Happy New Year 2027! Las Vegas Lights Up The Sky With Dazzling Fireworks | News18",
+   "wEAUJxPDS_g | 155 | Josh The Non Alcoholic | San Francisco Fireworks Watch LIVE 🎆 New Year’s Eve 2026 → 2027 | Ocean Beach 4K",
+   "-LZSUutYgUo | 65 | Magnetic Hideaways | 🛑LIVE New Year Countdown 2027 WEST COAST (PST) | Hollywood Hills Fireworks & Celebration",
+   "0zc7mANXlVg | 161 | CNBC-TV18 | Times Square NYE 2027 LIVE: New Year’s Eve Ball Drop in Times Square, New York City | Mamdani | N18G"
+  ],
+  "Portland New Year's Eve live": [
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "AQAOpeYFtyo | 214 | MitBlade | 2027 New Year's Eve Countdown LIVE | Pacific Time (PST)",
+   "p7hwg9Jbvoo | 626 | Coder Gautam | Alaska New Year Countdown 2027 LIVE 🎆 Anchorage & Fairbanks | AKST",
+   "LYR3_QVCjtI | 1660 | Timeless Music | New Year Fireworks Around The World 💥 New Years Eve Fireworks Show 🪩 New Years Eve Countdown 2027",
+   "DKTpUdt7ezU | 212 | logo blocks | CALIFORNIA NEW YEARS 2027 COUNTDOWN LIVE🔴 24/7 & PST Time zone New Year Countdown!",
+   "i3cnsMas8Fc | 43 | logo blocks | NEW YEAR'S 2027 COUNTDOWN LIVE 🔴 24/7 & Eastern Time Zone, EST New Year Countdown!",
+   "w6XkK_GxzcE | 802 | Coder Gautam | MST New Year Countdown 2027 LIVE 🔴 Mountain Time | Denver, Phoenix & Salt Lake City",
+   "o4k6C68yLOI | 314 | Coder Gautam | PST New Year Countdown 2027 LIVE 🔴 Pacific Time | Los Angeles, California & Seattle",
+   "-LZSUutYgUo | 65 | Magnetic Hideaways | 🛑LIVE New Year Countdown 2027 WEST COAST (PST) | Hollywood Hills Fireworks & Celebration",
+   "vMmtMwGePpQ | 0 | Straight From MG | NEW YEARS 2027 LIVE COUNTDOWN AMERICAN SAMOA (Pago Pago)",
+   "SZ-XnEWDrog | 345 | Coder Gautam | Seattle New Year Countdown 2027 LIVE 🎆 Washington State | Pacific Time (PST)"
+  ],
+  "CBS 8 San Diego live": [
+   "hsSCyjJZxig | 63 | CBS 8 San Diego | LIVE RADAR | Tracking rain and snow across Southern California",
+   "wt6SIE7BXS8 | 250 | FOX Weather | Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+   "SCtNUWVU9BM | 4 | KSBY News | KSBY Live News and Weather",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "C96oohpWBGw | 832 | LiveNOW from FOX | LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "lPoXur0iIzg | 13 | ABC 10 News | ABC 10 Live News and Weather | KGTV",
+   "KQhNZQ_Uag8 | 1050 | ABC News | LIVE: ABC News Live - 24/7 news, context and analysis",
+   "Qc9xOzztjeM | 1150 | Ballistic Live | USA 2027 Countdown 🎇 New Year Countdown 🎇 EST, CST, MST, PST",
+   "qilQmQW8Dqg | 8 | FOX 10 Phoenix | LIVE NEWS: FOX LOCAL Phoenix 24/7 Live Stream",
+   "puUHK7ahyLo | 196 | The Victory Channel | The Victory Channel LIVE 24/7 | Christian TV, Bible Teaching, Prayer + VICTORY NEWS",
+   "SDK_m1_BVJ4 | 11 | ABC13 Houston | Houston, Texas | 24/7 Live City Camera"
+  ],
+  "NBC 7 San Diego live news": [
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "lPoXur0iIzg | 13 | ABC 10 News | ABC 10 Live News and Weather | KGTV",
+   "C96oohpWBGw | 832 | LiveNOW from FOX | LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "KQhNZQ_Uag8 | 1050 | ABC News | LIVE: ABC News Live - 24/7 news, context and analysis",
+   "GotlA1KKWoo | 834 | CNN | CNN Headlines: 24/7 Live News",
+   "qilQmQW8Dqg | 8 | FOX 10 Phoenix | LIVE NEWS: FOX LOCAL Phoenix 24/7 Live Stream",
+   "BZ2eIuu0m_k | 80 | FOX 13 Seattle | LIVE NEWS: FOX LOCAL Seattle 24/7 Live Stream",
+   "wt6SIE7BXS8 | 250 | FOX Weather | Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+   "s3iVFJoxrYc | 232 | ABC7 | LIVE: ABC7 Eyewitness News",
+   "edz0ux7JClE | 77 | San Diego Web Cam | San Diego Web Cam Live (Rotating/Switched Feed) 4K"
+  ],
+  "FOX 5 San Diego live": [
+   "C96oohpWBGw | 832 | LiveNOW from FOX | LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "ADXWeM9wsDw | 53 | FOX 5 New York | LIVE NEWS: FOX LOCAL NY 24/7 Live Stream",
+   "lPoXur0iIzg | 13 | ABC 10 News | ABC 10 Live News and Weather | KGTV",
+   "fc58f5x18-w | 5 | San Diego Web Cam | San Diego Harbor Island (S) Live Web Cam 4K",
+   "OAk3giBu5_k | 1 | San Diego Web Cam | San Diego Bay East | San Diego Web Cam",
+   "OUB8NDFSmFI | 5 | San Diego Web Cam | San Diego Shelter Island Live Web Cam 4K",
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "wt6SIE7BXS8 | 250 | FOX Weather | Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+   "UnTDO-7BV1k | 5 | San Diego Web Cam | Shelter Island Pier | San Diego Web Cam",
+   "qilQmQW8Dqg | 8 | FOX 10 Phoenix | LIVE NEWS: FOX LOCAL Phoenix 24/7 Live Stream",
+   "BZ2eIuu0m_k | 80 | FOX 13 Seattle | LIVE NEWS: FOX LOCAL Seattle 24/7 Live Stream"
+  ],
+  "KTLA 5 live": [
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "CXYr04BWvmc | 30 | ABC7 News Bay Area | San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "SCtNUWVU9BM | 4 | KSBY News | KSBY Live News and Weather",
+   "s3iVFJoxrYc | 232 | ABC7 | LIVE: ABC7 Eyewitness News",
+   "qilQmQW8Dqg | 8 | FOX 10 Phoenix | LIVE NEWS: FOX LOCAL Phoenix 24/7 Live Stream",
+   "HkfKsRa9qnE | 29 | FOX 4 Dallas-Fort Worth | LIVE NEWS: FOX LOCAL Dallas 24/7 Live Stream",
+   "egVaFAi74cI | 63 | FOX 5 Atlanta | LIVE NEWS: FOX LOCAL Atlanta 24/7 Live Stream",
+   "OWa4603KGkQ | 32 | ABC30 Action News | LIVE: ABC30 Central CA",
+   "5OQkDgsIhHk | 85 | FaireFilm | Downtown Los Angeles 57th Floor Live 24/7 | 4K Skyline Cam, Sunsets & City Lights",
+   "CpYKIeqU1qc | 54 | FOX 5 Washington DC | LIVE NEWS: FOX LOCAL DC 24/7 Live Stream | FOX 5 DC",
+   "PqMc7WOBVJs | 24 | KOMO News | LIVE: KOMO 4 News"
+  ],
+  "NBCLA live news": [
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "s3iVFJoxrYc | 232 | ABC7 | LIVE: ABC7 Eyewitness News",
+   "ouCyqu1me7A | 0 | Peacock | NBC LA News"
+  ],
+  "KRON 4 live": [
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "CXYr04BWvmc | 30 | ABC7 News Bay Area | San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
+   "YUJl2vWNsWU | 47 | ABC7 News Bay Area | LIVE: ABC7 News",
+   "0Vf-I9I2VKA | 38 | CNN-News18 | Australia Rings in 2027 LIVE: Sydney Harbour Set for Massive New Year's Eve Fireworks | N18G"
+  ],
+  "KTVU live news": [
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "HkfKsRa9qnE | 29 | FOX 4 Dallas-Fort Worth | LIVE NEWS: FOX LOCAL Dallas 24/7 Live Stream",
+   "CXYr04BWvmc | 30 | ABC7 News Bay Area | San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
+   "YUJl2vWNsWU | 47 | ABC7 News Bay Area | LIVE: ABC7 News",
+   "egVaFAi74cI | 63 | FOX 5 Atlanta | LIVE NEWS: FOX LOCAL Atlanta 24/7 Live Stream",
+   "4qiWy7ohNUI | 10 | FOX 7 Austin | LIVE NEWS: FOX LOCAL Austin 24/7 Live Stream"
+  ],
+  "KING 5 Seattle live": [
+   "BZ2eIuu0m_k | 80 | FOX 13 Seattle | LIVE NEWS: FOX LOCAL Seattle 24/7 Live Stream",
+   "PqMc7WOBVJs | 24 | KOMO News | LIVE: KOMO 4 News",
+   "TrnxNAG01HI | 3372 | NBC News | LIVE: New Year’s 2027: Fireworks Around the World | NBC News NOW",
+   "rM8rkzxKZRs | 80 | KTVU FOX 2 San Francisco | LIVE NEWS: FOX LOCAL San Francisco 24/7 Live Stream",
+   "CXYr04BWvmc | 30 | ABC7 News Bay Area | San Francisco-Oakland Bay Bridge Live Camera | 24/7 Stream",
+   "Qc9xOzztjeM | 1150 | Ballistic Live | USA 2027 Countdown 🎇 New Year Countdown 🎇 EST, CST, MST, PST",
+   "2jRdUpTDR1M | 5 | NonStop Local | LIVE Now: Spokane Local News, Weather & Sports | NonStop Local KHQ",
+   "PftkGaoFl_0 | 20 | Steel Highway Railcams | Olympia-Lacey Centennial Station Live Railcam - Olympia-Lacey, Washington #steelhighway",
+   "L6eG4ahJc_Q | 150 | Virtual Railfan | Fort Madison, Iowa, USA | LIVE Train Camera (PTZ)",
+   "X-ir2KfXMX0 | 137 | Virtual Railfan | La Plata, Missouri, USA | LIVE Train Camera (Fixed View – East)",
+   "KJNbhGO-OjM | 11 | Cam Nomad | 🌊🅻🅸🆅🅴🌊Pacific Cams🇺🇸 West Coasta Tour🌴California☀️Oregon🌲Washington🏄Surf Wave & Ocean Sounds🎧Kiwanda",
+   "NfsfSwG8H9I | 1567 | CBS News | Watch live: New Year's Eve ball drop and countdown to 2027 in Times Square"
+  ],
+  "KGW News live": [
+   "-CXU5UhysBE | 9 | KOIN 6 | Oregon's Mt. Hood Territory",
+   "FVdmnpJ2kM0 | 43 | afarTV | 🔴 Live Now:  24/7 Kilauea Volcano Watch in Hawaii (Multi-cams)",
+   "KJNbhGO-OjM | 11 | Cam Nomad | 🌊🅻🅸🆅🅴🌊Pacific Cams🇺🇸 West Coasta Tour🌴California☀️Oregon🌲Washington🏄Surf Wave & Ocean Sounds🎧Kiwanda",
+   "iU1RlN7mmA4 | 0 | Dunrovin River | Dunrovin River Cam",
+   "A2D7j76D4Bs | 0 | Pine Mountain Observatory | PMO Live Camera"
+  ],
+  "FOX5 Las Vegas live": [
+   "C96oohpWBGw | 832 | LiveNOW from FOX | LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "wt6SIE7BXS8 | 250 | FOX Weather | Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+   "V7_orOtu-oo | 150 | Flightradar24 | LAS Vegas Airport LIVE 24/7 with views of 26R & 26L",
+   "xliFgAuk4dU | 28 | KTNV Channel 13 Las Vegas | Las Vegas Channel 13 Nevada News and Weather",
+   "egVaFAi74cI | 63 | FOX 5 Atlanta | LIVE NEWS: FOX LOCAL Atlanta 24/7 Live Stream",
+   "CaNhHQ14WNs | 29 | CNN-News18 | LIVE: Happy New Year 2027! Las Vegas Lights Up The Sky With Dazzling Fireworks | News18",
+   "VGnFLdQW39A | 86 | FOX 5 New York | 🔴 24/7 NYC Live Cam | Times Square, skyline, streets, more",
+   "ShuBcJKNbl4 | 29 | FOX 10 Phoenix | 🔴LIVE: 24/7 WEBCAMS around the world | FOX 10 Phoenix",
+   "JEtvLd4B-AY | 96 | News 12 | LIVE: News 12 New York — Breaking News, Weather & Local Stories (NY, NJ, CT)",
+   "OY1dcr-zr6Q | 33 | FOX 13 Tampa Bay | LIVE NEWS: FOX LOCAL Tampa Bay 24/7 Live Stream",
+   "s3iVFJoxrYc | 232 | ABC7 | LIVE: ABC7 Eyewitness News"
+  ],
+  "8 News Now Las Vegas live": [
+   "xliFgAuk4dU | 28 | KTNV Channel 13 Las Vegas | Las Vegas Channel 13 Nevada News and Weather",
+   "V7_orOtu-oo | 150 | Flightradar24 | LAS Vegas Airport LIVE 24/7 with views of 26R & 26L",
+   "C96oohpWBGw | 832 | LiveNOW from FOX | LIVE NEWS: LiveNOW FOX 24/7 LIVE STREAM",
+   "wt6SIE7BXS8 | 250 | FOX Weather | Watch FOX Weather Channel Live Stream: Tracking Breaking Weather News, Local and National Forecasts",
+   "iIUCaiiMmNs | 35 | LAS Vegas Airport LIVE | OFFICIAL LAS Vegas Airport LIVE Camera: Departures, Arrivals, and the Strip - All in One!",
+   "JEtvLd4B-AY | 96 | News 12 | LIVE: News 12 New York — Breaking News, Weather & Local Stories (NY, NJ, CT)",
+   "8u8pQ_uLGjo | 112 | FOX 11 Los Angeles | LIVE NEWS: FOX LOCAL Los Angeles 24/7 Live Stream",
+   "gDcfh-Wm0xE | 198 | Justin Clouse | FREMONT STREET / Downtown Las VEGAS - Walking The Fremont Street Experience | 4K UHD (Replay)",
+   "OY1dcr-zr6Q | 33 | FOX 13 Tampa Bay | LIVE NEWS: FOX LOCAL Tampa Bay 24/7 Live Stream",
+   "f39oHo6vFLg | 151 | Bloomberg Podcasts | Bloomberg Live: Business, Finance, Earnings & Investment News | Watch 7AM - 6PM ET Weekdays",
+   "OWa4603KGkQ | 32 | ABC30 Action News | LIVE: ABC30 Central CA",
+   "SDK_m1_BVJ4 | 11 | ABC13 Houston | Houston, Texas | 24/7 Live City Camera"
+  ]
+ }
+}
