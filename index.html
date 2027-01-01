@@ -86,13 +86,14 @@ const save=()=>{try{localStorage.newYearWall=JSON.stringify({...st,on:[...st.on,
 let places=['All',...new Set(S.map(s=>s.p))];
 function list(){
  $('filt').innerHTML=places.map(p=>`<button data-p="${esc(p)}" aria-pressed="${p===place}">${esc(p)}</button>`).join('');
- $('list').innerHTML=S.filter(s=>!dead.has(s.id)&&(place==='All'||s.p===place)).map(s=>`<article class="card"><p>${esc(s.p)}</p><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="row">${WALL&&!s.u?`<button data-id="${esc(s.id)}" aria-pressed="${st.on.includes(s.id)}">${st.on.includes(s.id)?'On the wall':'Add to wall'}</button>`:''}<a class="go ${WALL&&!s.u?'plain':''}" href="${esc(link(s))}" target="_blank" rel="noopener">${/youtube/.test(link(s))?'Open on YouTube':'Open live page'}</a><button data-s="${esc(s.id)}" aria-label="Share ${esc(s.n)}">Share</button></div></article>`).join('');
+ $('list').innerHTML=S.filter(s=>!dead.has(s.id)&&(place==='All'||s.p===place)).map(s=>`<article class="card"><p>${esc(s.p)}</p><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p>${s.w?`<p>${Number(s.w).toLocaleString('en-US')} ${s.up?'waiting':'watching'} at last check</p>`:''}<div class="row">${WALL&&!s.u?`<button data-id="${esc(s.id)}" aria-pressed="${st.on.includes(s.id)}">${st.on.includes(s.id)?'On the wall':'Add to wall'}</button>`:''}<a class="go ${WALL&&!s.u?'plain':''}" href="${esc(link(s))}" target="_blank" rel="noopener">${/youtube/.test(link(s))?'Open on YouTube':'Open live page'}</a><button data-s="${esc(s.id)}" aria-label="Share ${esc(s.n)}">Share</button></div></article>`).join('');
 }
 $('filt').onclick=e=>{const b=e.target.closest('button');if(b){place=b.dataset.p;list()}};
 const tiles={},players={},dead=new Map();
 const DEAD='newYearEnded';
 try{for(const [id,w,t] of JSON.parse(localStorage[DEAD]||'[]'))if(Date.now()-t<18e5&&S.some(s=>s.id===id))dead.set(id,w)}catch{}
 st.on=st.on.filter(id=>!dead.has(id));
+{const at=new Map(S.map((s,i)=>[s.id,i]));st.on.sort((a,b)=>(at.get(a)??1e6)-(at.get(b)??1e6))}
 const bury=(id,why)=>{dead.set(id,why);try{const o=JSON.parse(localStorage[DEAD]||'[]').filter(x=>x[0]!==id);o.push([id,why,Date.now()]);localStorage[DEAD]=JSON.stringify(o)}catch{}};
 async function share(title,url,b){
  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title,url});
@@ -103,10 +104,10 @@ const cmd=(id,f)=>tiles[id]?.querySelector('iframe').contentWindow?.postMessage(
 // Takes a stream off when YouTube says it cannot play here or is a recording. A scheduled one never starts playing, so it stays.
 function watch(id){if(!window.YT?.Player||players[id]||!tiles[id])return;
  players[id]=new YT.Player(tiles[id].querySelector('iframe'),{events:{onError:e=>drop(id,[101,150].includes(e.data)?'cannot be embedded':'unavailable',e.data)}})}
-function drop(id,why,code){if(!tiles[id]||code===5||code===153)return;bury(id,why);st.on=st.on.filter(x=>x!==id);wall()}
-const strikes={};
+function drop(id,why,code){if(!tiles[id]||wasLive.has(id)||code===5||code===153)return;bury(id,why);st.on=st.on.filter(x=>x!==id);wall()}
+const strikes={},wasLive=new Set();
 setInterval(()=>{for(const id in players){let d,t;try{d=players[id].getVideoData();t=players[id].getPlayerState()}catch{continue}
- strikes[id]=d?.video_id&&d.isLive===false&&(t===1||t===0)?(strikes[id]||0)+1:0;if(strikes[id]>=3)drop(id,'no longer live')}},3000);
+ if(d?.isLive)wasLive.add(id);strikes[id]=!wasLive.has(id)&&d?.video_id&&d.isLive===false&&(t===1||t===0)?(strikes[id]||0)+1:0;if(strikes[id]>=3)drop(id,'no longer live')}},3000);
 window.onYouTubeIframeAPIReady=()=>{for(const id in tiles)watch(id);if(tv.on)play()};
 function gone(){$('gone').hidden=!dead.size;$('gone').firstChild.textContent='Taken off: '+[...dead].map(([id,w])=>S.find(s=>s.id===id).n+' ('+w+')').join(', ')+'.'}
 $('gone').onclick=e=>{if(e.target.tagName!=='BUTTON')return;st.on.push(...dead.keys());dead.clear();try{delete localStorage[DEAD]}catch{}for(const k in strikes)delete strikes[k];wall()};
@@ -130,11 +131,11 @@ function play(){const s=shows()[tv.i];if(!s||!tv.on||!window.YT?.Player)return;t
  if(tv.p)return;$('scr').innerHTML='<div></div>';
  tv.p=new YT.Player($('scr').firstChild,{videoId:s.v,playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,fs:0,origin:location.origin},
   events:{onReady:()=>{$('scr').querySelector('iframe')?.setAttribute('tabindex','-1');const n=shows()[tv.i];if(n&&n.v!==s.v)tv.p.loadVideoById(n.v);else tv.p.playVideo()},
-   onError:e=>{if(![5,153].includes(e.data))over([101,150].includes(e.data)?'cannot be embedded':'unavailable')}}})}
+   onError:e=>{if(![5,153].includes(e.data)&&!wasLive.has(shows()[tv.i]?.id))over([101,150].includes(e.data)?'cannot be embedded':'unavailable')}}})}
 function over(why){const s=shows()[tv.i];if(!s)return;bury(s.id,why);st.on=st.on.filter(x=>x!==s.id);save();cards();go(Math.min(tv.i,Math.max(0,shows().length-1)),true)}
 setInterval(()=>{if(!tv.on||!tv.p?.getVideoData)return;const s=shows()[tv.i];if(!s)return;let d,t;try{d=tv.p.getVideoData();t=tv.p.getPlayerState()}catch{return}
  if(d?.video_id!==s.v)return;
- tv.bad=d.isLive===false&&(t===1||t===0)?tv.bad+1:0;if(tv.bad>=3)return over('no longer live');
+ if(d.isLive)wasLive.add(s.id);tv.bad=!wasLive.has(s.id)&&d.isLive===false&&(t===1||t===0)?tv.bad+1:0;if(tv.bad>=3)return over('no longer live');
  $('tvstate').textContent=t===1?(tv.sound?'Live, sound on':'Live, muted. Press OK for sound'):t===2?'Paused':t===3?'Loading':'Waiting to start. Press OK to try playing'},1000);
 function ok(){if(tv.i>=shows().length){if(shows().length)closeTv();return}if(!tv.p?.getPlayerState)return;
  if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});
@@ -149,16 +150,15 @@ $('tv').onpointermove=wake;
 $('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i==='exit')closeTv();else{const i=+b.dataset.i;if(i===tv.i)ok();else go(i);wake()}};
 let settle;$('strip').onscroll=()=>{wake();if(Date.now()<tv.lock)return;clearTimeout(settle);settle=setTimeout(()=>{const b=$('strip'),m=b.getBoundingClientRect().left+b.clientWidth/2;
  let best=0,gap=1e9;[...b.children].forEach((c,i)=>{const q=c.getBoundingClientRect(),g=Math.abs(q.left+q.width/2-m);if(g<gap){gap=g;best=i}});if(best!==tv.i)go(best)},250)};
-// streams.json is the shared list. Open pages read it again every two minutes and take over what was added or removed.
+// streams.json is the shared list, most watched first. That order is taken on page load only. An open page reads the list
+// every two minutes but just adds new streams at the end: nothing moves and nothing is taken away while somebody watches.
 async function refresh(){let list;try{list=await fetch('streams.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch{}
- if(!Array.isArray(list)||!list.length)return;list.forEach(s=>s.id=s.v||s.u);
- const cur=tv.on?shows()[tv.i]?.id:0,had=new Set(S.map(s=>s.id)),now=new Set(list.map(s=>s.id));
- const fresh=list.filter(s=>!had.has(s.id)),lost=S.filter(s=>!now.has(s.id)&&!st.mine.some(m=>m.id===s.id));
- if(!fresh.length&&!lost.length)return;
- S.splice(0,S.length,...list,...st.mine);places=['All',...new Set(S.map(s=>s.p))];if(!places.includes(place))place='All';
- for(const s of fresh)if(s.v&&!st.on.includes(s.id)&&!dead.has(s.id))st.on.push(s.id);
- st.on=st.on.filter(id=>S.some(s=>s.id===id));st.seen=S.map(s=>s.id);for(const s of lost)dead.delete(s.id);
- if(tv.on){save();cards();const k=shows().findIndex(s=>s.id===cur);if(k<0)go(Math.min(tv.i,shows().length-1),true);else{tv.i=k;go(k,true);clearTimeout(tv.timer)}}else wall()}
+ if(!Array.isArray(list))return;list.forEach(s=>s.id=s.v||s.u);
+ const had=new Set(S.map(s=>s.id)),fresh=list.filter(s=>!had.has(s.id));if(!fresh.length)return;
+ S.push(...fresh);places=['All',...new Set(S.map(s=>s.p))];
+ for(const s of fresh)if(s.v&&!dead.has(s.id))st.on.push(s.id);
+ st.seen=S.map(s=>s.id);
+ if(tv.on){save();const b=$('strip'),x=b.scrollLeft,atExit=tv.i>=b.children.length-1;cards();if(atExit)tv.i=shows().length;tv.lock=Date.now()+900;b.scrollLeft=x;b.children[tv.i]?.classList.add('now')}else wall()}
 setInterval(refresh,120000);window.refreshStreams=refresh;
 const isTv=/\bAFT|SMART-?TV|SmartTV|Tizen|Web0S|BRAVIA|Google ?TV|Android TV|CrKey/i.test(navigator.userAgent)||/Silk/.test(navigator.userAgent)&&!/\bKF[A-Z]{2,}|Mobile/.test(navigator.userAgent);
 function wall(){

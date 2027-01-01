@@ -70,10 +70,20 @@ for (const h of [...seen.values()].sort((a, b) => b.watching - a.watching)) {
   report.streams.push({ name: h.by, ...r });
   report.added.push(`${h.by} | ${h.title} | ${h.watching}`);
 }
-// Most watched first within each place; pages that open in a tab come last. Only when the list changes anyway.
-const order = places.map(([p]) => p), rank = (s) => (order.indexOf(s.p) + 1) || 99;
-const watching = Object.fromEntries(report.streams.map((x) => [x.id, Number((x.views ?? '').replace(/\D/g, ''))]));
-keep.sort((a, b) => rank(a) - rank(b) || (watching[b.v] ?? -1) - (watching[a.v] ?? -1));
-if (report.added.length || report.removed.length) await fs.writeFile('streams.json', '[\n' + keep.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n');
+// Most watched first; pages that open in a tab come last. `w` is the count, `up` marks one that has not started.
+// Counts change all the time, so a new order alone is published only every fifteen minutes: GitHub Pages limits builds.
+const last = Object.fromEntries(report.streams.map((x) => [x.id, x]));
+for (const s of keep) {
+  const x = last[s.v]; if (!x || x.state === 'unknown') continue;
+  const n = Number((x.views ?? '').replace(/\D/g, ''));
+  if (x.state === 'over') s.w = 0; else if (n) s.w = n;
+  if (x.state === 'upcoming') s.up = true; else delete s.up;
+}
+keep.sort((a, b) => (b.v ? b.w ?? 0 : -1) - (a.v ? a.w ?? 0 : -1));
+const sorted = Number(await fs.readFile('/tmp/sorted', 'utf8').catch(() => 0));
+if (report.added.length || report.removed.length || Date.now() - sorted > 14 * 60e3) {
+  await fs.writeFile('streams.json', '[\n' + keep.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n');
+  await fs.writeFile('/tmp/sorted', String(Date.now()));
+}
 await fs.writeFile('/tmp/status.json', JSON.stringify(report, null, 1) + '\n');
 console.log(JSON.stringify({ added: report.added, removed: report.removed }));
