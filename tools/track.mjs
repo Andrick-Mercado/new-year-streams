@@ -20,7 +20,13 @@ const national = /^(Associated Press|Reuters|NBC News|ABC News|CBS News|CNN|FOX 
 const blocked = ['o4k6C68yLOI', 'kAiGbZEK4Q0'];
 const no = /\bpst\b|pacific (standard )?time|virtual|animated|giveaway|around the world|worldwide|24\/7 countdown|replay|re-?run|recap|music|lofi|slots?|casino|poker|gambl|sermon|church|police|scanner|trump|podcast|paris|tokyo|hong kong|shanghai|florida|orlando|magic kingdom|epcot|walt disney world|maine|20(1\d|2[0-5])\b/i;
 const headers = { 'accept-language': 'en-US,en', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36', cookie: 'SOCS=CAI' };
-const page = async (url) => (await fetch(url, { headers, signal: AbortSignal.timeout(20000) })).text();
+const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+// Many requests in a row get cut off, so pause between them and try a failed one twice more.
+async function page(url, tries = 3) {
+  await wait(700);
+  try { return await (await fetch(url, { headers: { ...headers, connection: 'close' }, signal: AbortSignal.timeout(20000) })).text(); }
+  catch (e) { if (tries <= 1) throw e; await wait(5000); return page(url, tries - 1); }
+}
 const text = (t) => t?.simpleText ?? t?.runs?.map((r) => r.text).join('') ?? '';
 function* walk(o) { if (o && typeof o === 'object') { yield o; for (const k in o) yield* walk(o[k]); } }
 function blob(html, name) {
