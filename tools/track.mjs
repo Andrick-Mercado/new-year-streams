@@ -1,12 +1,14 @@
 // One round: asks YouTube about every stream in streams.json, takes off those that are over, adds popular new live ones.
 // Writes what it saw to status.json (kept on the `status` branch).
 import fs from 'node:fs/promises';
-const MIN_WATCHING = 50, PER_PLACE = 8, ADD_PER_ROUND = 4;
+const MIN_WATCHING = 50, PER_PLACE = 10, ADD_PER_ROUND = 4;
 const searches = ["Disneyland New Year's Eve live", 'Disneyland fireworks live', "San Diego New Year's Eve live", 'San Diego live cam', "Las Vegas New Year's Eve fireworks live", 'Las Vegas Strip live', "San Francisco New Year's Eve fireworks live", "Seattle Space Needle New Year's live", "Los Angeles New Year's Eve live", "Portland New Year's Eve live"];
 const places = [['Disneyland', /disneyland|california adventure/i], ['San Diego', /san diego/i], ['Las Vegas', /las vegas|vegas strip|fremont street/i], ['San Francisco', /san francisco|embarcadero/i], ['Seattle', /seattle|space needle/i], ['Los Angeles', /los angeles|hollywood|santa monica|venice beach/i], ['Portland', /portland/i]];
 const topic = /new year|nye|2027|firework|countdown|live ?cam|webcam|\bcam\b|strip|skyline|disneyland/i;
 // Loops of old footage, other parks and things that only mention a place.
-const no = /around the world|worldwide|24\/7 countdown|replay|re-?run|recap|music|lofi|slots?|casino|poker|gambl|sermon|church|police|scanner|trump|podcast|paris|tokyo|hong kong|shanghai|florida|orlando|magic kingdom|epcot|walt disney world|maine|20(1\d|2[0-5])\b/i;
+// Countdown graphics without a real view.
+const blocked = ['o4k6C68yLOI', 'kAiGbZEK4Q0'];
+const no = /\bpst\b|pacific (standard )?time|virtual|animated|giveaway|around the world|worldwide|24\/7 countdown|replay|re-?run|recap|music|lofi|slots?|casino|poker|gambl|sermon|church|police|scanner|trump|podcast|paris|tokyo|hong kong|shanghai|florida|orlando|magic kingdom|epcot|walt disney world|maine|20(1\d|2[0-5])\b/i;
 const headers = { 'accept-language': 'en-US,en', 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36', cookie: 'SOCS=CAI' };
 const page = async (url) => (await fetch(url, { headers, signal: AbortSignal.timeout(20000) })).text();
 const text = (t) => t?.simpleText ?? t?.runs?.map((r) => r.text).join('') ?? '';
@@ -60,13 +62,18 @@ for (const q of searches) {
 for (const h of [...seen.values()].sort((a, b) => b.watching - a.watching)) {
   if (report.added.length >= ADD_PER_ROUND) break;
   const place = places.find(([, r]) => r.test(h.title))?.[0];
-  if (have.has(h.id) || !/^[\w-]{11}$/.test(h.id) || !place || h.watching < MIN_WATCHING || !topic.test(h.title) || no.test(h.title + ' ' + h.by)) continue;
+  if (have.has(h.id) || blocked.includes(h.id) || !/^[\w-]{11}$/.test(h.id) || !place || h.watching < MIN_WATCHING || !topic.test(h.title) || no.test(h.title + ' ' + h.by)) continue;
   if (keep.filter((s) => s.v && s.p === place).length >= PER_PLACE || keep.some((s) => s.n === h.by)) continue;
   const r = await check(h.id); if (r.state !== 'live' || r.embed === false) continue;
   const at = keep.findLastIndex((s) => s.p === place);
   keep.splice(at < 0 ? keep.length : at + 1, 0, { p: place, n: h.by.slice(0, 40), t: h.title.slice(0, 90), v: h.id });
+  report.streams.push({ name: h.by, ...r });
   report.added.push(`${h.by} | ${h.title} | ${h.watching}`);
 }
+// Most watched first within each place; pages that open in a tab come last. Only when the list changes anyway.
+const order = places.map(([p]) => p), rank = (s) => (order.indexOf(s.p) + 1) || 99;
+const watching = Object.fromEntries(report.streams.map((x) => [x.id, Number((x.views ?? '').replace(/\D/g, ''))]));
+keep.sort((a, b) => rank(a) - rank(b) || (watching[b.v] ?? -1) - (watching[a.v] ?? -1));
 if (report.added.length || report.removed.length) await fs.writeFile('streams.json', '[\n' + keep.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n');
 await fs.writeFile('/tmp/status.json', JSON.stringify(report, null, 1) + '\n');
 console.log(JSON.stringify({ added: report.added, removed: report.removed }));
