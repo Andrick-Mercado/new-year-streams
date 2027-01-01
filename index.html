@@ -28,6 +28,20 @@ main{max-width:1240px;margin:auto;padding:20px 16px 48px}
 h2{font-size:26px;line-height:1.15;margin:32px 0 12px}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px 28px;padding:0;margin:0;list-style:none}.notes b{display:block;color:var(--hot);font-size:20px}
 small{font-size:14px;color:var(--dim)}
+#tv{position:fixed;inset:0;background:#000;z-index:9;overflow:hidden}#tv[hidden]{display:none}
+#scr,#scr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#tap{position:absolute;inset:0;width:100%;height:100%;background:none;border:0;border-radius:0}#tap:focus-visible{outline:0}
+.top{position:absolute;inset:0 0 auto;padding:3vh 4vw 9vh;display:flex;justify-content:space-between;gap:24px;background:linear-gradient(#041414ee,#0410);pointer-events:none;font-size:max(18px,1.7vw)}
+.top b{display:block;font-size:max(26px,3vw);line-height:1.1}.top div:last-child{text-align:right}#tvclock{font-variant-numeric:tabular-nums}
+.dock{position:absolute;inset:auto 0 0;padding:10vh 0 4vh;background:linear-gradient(#0410,#041414f2 45%)}
+#strip{display:flex;gap:1.2vw;overflow-x:auto;scroll-snap-type:x proximity;padding:8px calc(50vw - 11vw);scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip button{flex:0 0 22vw;min-height:13vh;scroll-snap-align:center;text-align:left;padding:1vw;font-size:max(18px,1.7vw);line-height:1.2;border:4px solid transparent}
+#strip small{display:block;font-size:max(15px,1.2vw)}#strip .now{background:var(--hot);color:#2b0904;border-color:#fff}#strip .now small{color:#2b0904}
+.hint{text-align:center;margin:1.5vh 4vw 0;font-size:max(15px,1.2vw);color:var(--ink)}
+.side{position:absolute;top:34%;width:7vw;height:22vh;font-size:5vw;line-height:1;padding:0;background:#041414aa}#prev{left:1vw}#nextb{right:1vw}
+.idle .top,.idle .dock,.idle .side{opacity:0;pointer-events:none}.top,.dock,.side{transition:opacity .25s}
+@media(prefers-reduced-motion:reduce){.top,.dock,.side{transition:none}}
+@media(max-width:700px){#strip button{flex-basis:60vw}#strip{padding-inline:20vw}.side{width:48px;font-size:32px}}
 /* wall */
 body:not(.wall) .wo{display:none}.wall header svg{height:170px}.wall .head{display:flex;flex-wrap:wrap;gap:0 32px;align-items:center;padding-block:12px}.wall main{max-width:none}
 .wall h1{font-size:30px;margin:0}.wall #clock{font-size:44px}.wall .head{align-content:center}
@@ -42,6 +56,10 @@ body:not(.wall) .wo{display:none}.wall header svg{height:170px}.wall .head{displ
 #wall:fullscreen{background:#000;padding:8px;overflow:auto;align-content:center}
 @media(max-width:700px){header svg,.wall header svg{height:130px}.head,.wall .head{position:static;display:block;padding:20px 16px 0}#wall,#wall.focus{grid-template-columns:minmax(0,1fr)}#wall.focus .main{grid-column:auto;grid-row:auto}#url{width:100%}}
 </style></head><body>
+<div id="tv" hidden><div id="scr"></div><button id="tap" aria-label="Turn sound on or off"></button>
+<div class="top"><div><b id="tvname"></b><span id="tvstate" role="status"></span></div><div><b id="tvclock"></b>to midnight</div></div>
+<button class="side" id="prev" aria-label="Previous stream">‹</button><button class="side" id="nextb" aria-label="Next stream">›</button>
+<div class="dock"><div id="strip"></div><p class="hint">Left and right: change stream. OK: sound. Up: hide this. Play/Pause: pause.</p></div></div>
 <header><svg viewBox="0 0 1200 330" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><g id="fx"></g><g fill="#041414"><path d="M560 330V262h40v-34h34v-50h12v-16h10v16h12v62h26v-86l22-18 22 18v104h20v-70h44v46h18v-92h46v70h20v-44h36v66h24v-28h44v60h30V330z"/><path d="M0 330v-12h1200v12z"/></g><path d="M930 318Q1040 205 1200 232" fill="none" stroke="#041414" stroke-width="9"/><path d="M985 275v50M1035 246v80M1085 232v94M1135 228v98M1185 230v96" stroke="#041414" stroke-width="7"/></svg>
 <div class="head"><h1>Pacific New Year streams</h1><div><div id="clock">--:--:--</div><p id="next">until midnight Pacific</p></div></div></header>
 <main>
@@ -52,42 +70,30 @@ body:not(.wall) .wo{display:none}.wall header svg{height:170px}.wall .head{displ
 <ul class="notes"><li><b>Disneyland</b>Midnight fireworks were still planned as of this afternoon. The parade and outdoor shows were canceled.</li><li><b>Las Vegas</b>Eight minutes from nine rooftops at midnight. Unsafe weather could push it as late as 1 AM.</li><li><b>San Francisco</b>Embarcadero show at midnight, rain or shine.</li><li><b>Seattle</b>Space Needle light shows at 10, 10:30, 11 and 11:30 PM, then midnight fireworks.</li><li><b>San Diego</b>No midnight city show found. SeaWorld was listed for 9 PM and Legoland for 6:45 PM.</li><li><b>Los Angeles</b>Grand Park and Marina del Rey are canceled.</li></ul>
 <p><small>Checked the evening of December 31, 2026. Streams that YouTube reports as ended or unavailable are taken off automatically.</small></p>
 </main>
-<script>{
+<script type="module">{
 const WALL=true;
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // v = YouTube video id, c = YouTube channel id (its current live stream), u = page that only opens in a tab
-const S=[
-{p:'Disneyland',n:'Magical Goth Vibes',t:'New Year’s Eve 2027 countdown and fireworks watch party. Live at 9:50 PM.',v:'lP8PKMgHNHg'},
-{p:'Disneyland',n:'Becky plus Eli',t:'Double New Year’s Eve countdown, Disneyland and California Adventure. Live at 9:50 PM.',v:'6OQisYm_h_k'},
-{p:'Disneyland',n:'DonnieLand',t:'Disneyland with live chat, rides and music. Live at 9:50 PM.',v:'z7h_FA6zrY8'},
-{p:'San Diego',n:'San Diego Web Cam',t:'Live city camera.',v:'edz0ux7JClE'},
-{p:'San Diego',n:'CBS 8 San Diego',t:'The station’s YouTube live stream, when it is on air.',c:'UCMscWako8oDvpdF4pppku-g'},
-{p:'San Diego',n:'NBC 7 San Diego',t:'The station’s YouTube live stream, when it is on air.',c:'UCUPU09hfdemclhLeO_ecgnA'},
-{p:'San Diego',n:'FOX 5 San Diego',t:'The station’s YouTube channel.',u:'https://www.youtube.com/@fox5sd'},
-{p:'Las Vegas',n:'Window 2 Vegas',t:'Midnight countdown, focused on the Sphere.',v:'EpjIQF52RIk'},
-{p:'Las Vegas',n:'Up Up & Our Way',t:'Las Vegas Strip New Year’s Eve live.',v:'dCW-fYcpqf4'},
-{p:'Las Vegas',n:'Strip fireworks',t:'The midnight Strip stream picked by BNO News.',v:'4lfOxa43Wfk'},
-{p:'Las Vegas',n:'Strip cam, Sphere view',t:'Live camera over the Strip.',v:'i_zHnBgVPeQ'},
-{p:'Las Vegas',n:'Fremont Street cam',t:'Downtown Las Vegas camera.',v:'ZvYvZLfPatQ'},
-{p:'Las Vegas',n:'Sphere cam',t:'Live camera on the Sphere.',v:'5B61N_VAA9U'},
-{p:'Las Vegas',n:'Strip skyline and airport',t:'Live view of the Strip from the airport.',v:'iIUCaiiMmNs'},
-{p:'Las Vegas',n:'KTNV 13 Las Vegas',t:'Local ABC station, live news.',v:'xliFgAuk4dU'},
-{p:'Las Vegas',n:'City of Las Vegas TV',t:'The city announced live fireworks coverage here.',u:'https://www.youtube.com/@CityofLasVegasTV'},
-{p:'Las Vegas',n:'Watch The Sphere',t:'Unofficial 24-hour Sphere feed.',u:'https://www.youtube.com/@WatchTheSphere/live'},
-{p:'San Francisco',n:'KRON4 New Year’s Live',t:'From 11:30 PM, fireworks at midnight. Plays on KRON4’s own site.',u:'https://www.kron4.com/watch-kron4-news-online/'},
-{p:'Seattle',n:'KING 5, Space Needle',t:'From 11:30 PM, fireworks at midnight. Plays on KING 5’s own site.',u:'https://www.king5.com/watch'}];
+const S=await fetch('streams.json',{cache:'no-store'}).then(r=>r.json());
 S.forEach(s=>s.id=s.v||s.c||s.u);
 const link=s=>s.u||(s.v?'https://www.youtube.com/watch?v='+s.v:'https://www.youtube.com/channel/'+s.c+'/live');
+const localStorageHas=()=>{try{return !!localStorage.newYearWall}catch{return false}};
 let st={on:S.filter(s=>!s.u).map(s=>s.id),lay:'3',main:'lP8PKMgHNHg',aud:'',mine:[]},place='All';
-if(WALL){try{Object.assign(st,JSON.parse(localStorage.newYearWall||'{}'))}catch{}S.push(...st.mine)}
+if(WALL){try{Object.assign(st,JSON.parse(localStorage.newYearWall||'{}'))}catch{}S.push(...st.mine);
+ const known=st.seen||(localStorageHas()?['lP8PKMgHNHg','6OQisYm_h_k','z7h_FA6zrY8','edz0ux7JClE','EpjIQF52RIk','dCW-fYcpqf4','4lfOxa43Wfk','i_zHnBgVPeQ','ZvYvZLfPatQ','5B61N_VAA9U','iIUCaiiMmNs','xliFgAuk4dU']:[]);
+ for(const x of S)if(!x.u&&!known.includes(x.id)&&!st.on.includes(x.id))st.on.push(x.id);st.seen=S.map(x=>x.id)}
 const save=()=>{try{localStorage.newYearWall=JSON.stringify({...st,on:[...st.on,...dead.keys()]})}catch{}};
-const places=['All',...new Set(S.map(s=>s.p))];
+let places=['All',...new Set(S.map(s=>s.p))];
 function list(){
  $('filt').innerHTML=places.map(p=>`<button data-p="${esc(p)}" aria-pressed="${p===place}">${esc(p)}</button>`).join('');
  $('list').innerHTML=S.filter(s=>!dead.has(s.id)&&(place==='All'||s.p===place)).map(s=>`<article class="card"><p>${esc(s.p)}</p><h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="row">${WALL&&!s.u?`<button data-id="${esc(s.id)}" aria-pressed="${st.on.includes(s.id)}">${st.on.includes(s.id)?'On the wall':'Add to wall'}</button>`:''}<a class="go ${WALL&&!s.u?'plain':''}" href="${esc(link(s))}" target="_blank" rel="noopener">${/youtube/.test(link(s))?'Open on YouTube':'Open live page'}</a><button data-s="${esc(s.id)}" aria-label="Share ${esc(s.n)}">Share</button></div></article>`).join('');
 }
 $('filt').onclick=e=>{const b=e.target.closest('button');if(b){place=b.dataset.p;list()}};
 const tiles={},players={},dead=new Map();
+const DEAD='newYearEnded';
+try{for(const [id,w,t] of JSON.parse(localStorage[DEAD]||'[]'))if(Date.now()-t<18e5&&S.some(s=>s.id===id))dead.set(id,w)}catch{}
+st.on=st.on.filter(id=>!dead.has(id));
+const bury=(id,why)=>{dead.set(id,why);try{const o=JSON.parse(localStorage[DEAD]||'[]').filter(x=>x[0]!==id);o.push([id,why,Date.now()]);localStorage[DEAD]=JSON.stringify(o)}catch{}};
 async function share(title,url,b){
  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title,url});
  else{await navigator.clipboard.writeText(url);const t=b.textContent;if(t!=='Link copied'){b.textContent='Link copied';setTimeout(()=>b.textContent=t,1500)}}}catch{}
@@ -97,13 +103,64 @@ const cmd=(id,f)=>tiles[id]?.querySelector('iframe').contentWindow?.postMessage(
 // Takes a stream off when YouTube says it cannot play here or is a recording. A scheduled one never starts playing, so it stays.
 function watch(id){if(!window.YT?.Player||players[id]||!tiles[id])return;
  players[id]=new YT.Player(tiles[id].querySelector('iframe'),{events:{onError:e=>drop(id,[101,150].includes(e.data)?'cannot be embedded':'unavailable',e.data)}})}
-function drop(id,why,code){if(!tiles[id]||code===5||code===153)return;dead.set(id,why);st.on=st.on.filter(x=>x!==id);wall()}
+function drop(id,why,code){if(!tiles[id]||code===5||code===153)return;bury(id,why);st.on=st.on.filter(x=>x!==id);wall()}
 const strikes={};
 setInterval(()=>{for(const id in players){let d,t;try{d=players[id].getVideoData();t=players[id].getPlayerState()}catch{continue}
  strikes[id]=d?.video_id&&d.isLive===false&&(t===1||t===0)?(strikes[id]||0)+1:0;if(strikes[id]>=3)drop(id,'no longer live')}},3000);
-window.onYouTubeIframeAPIReady=()=>{for(const id in tiles)watch(id)};
+window.onYouTubeIframeAPIReady=()=>{for(const id in tiles)watch(id);if(tv.on)play()};
 function gone(){$('gone').hidden=!dead.size;$('gone').firstChild.textContent='Taken off: '+[...dead].map(([id,w])=>S.find(s=>s.id===id).n+' ('+w+')').join(', ')+'.'}
-$('gone').onclick=e=>{if(e.target.tagName!=='BUTTON')return;st.on.push(...dead.keys());dead.clear();for(const k in strikes)delete strikes[k];wall()};
+$('gone').onclick=e=>{if(e.target.tagName!=='BUTTON')return;st.on.push(...dead.keys());dead.clear();try{delete localStorage[DEAD]}catch{}for(const k in strikes)delete strikes[k];wall()};
+// TV view: one stream at a time, because a Fire TV Stick can only decode one or two. Driven by the remote's arrow keys,
+// by Silk's on-screen cursor (side buttons, cards) or by scrolling the row.
+const tv={on:false,i:0,sound:false,bad:0,lock:0,p:null,timer:0,idle:0};
+const shows=()=>S.filter(s=>s.v&&!dead.has(s.id));
+function openTv(tap){tv.on=true;$('tv').hidden=false;document.body.style.overflow='hidden';
+ for(const id in tiles){tiles[id].remove();delete tiles[id];delete players[id]}
+ if(tap)document.documentElement.requestFullscreen?.().catch(()=>{});
+ cards();go(tv.i,true);wake()}
+function closeTv(){tv.on=false;$('tv').hidden=true;document.body.style.overflow='';try{tv.p?.destroy()}catch{}tv.p=null;$('scr').innerHTML='';if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(location.hash==='#tv')history.replaceState(null,'',location.pathname);wall()}
+function cards(){$('strip').innerHTML=shows().map((s,i)=>`<button data-i="${i}" tabindex="-1"><small>${esc(s.p)}</small>${esc(s.n)}</button>`).join('')+'<button data-i="exit" tabindex="-1"><small>Press OK</small>Leave TV view</button>'}
+function go(i,now){const n=shows().length;tv.i=Math.max(0,Math.min(n,i));
+ const all=[...$('strip').children];all.forEach((c,k)=>c.classList.toggle('now',k===tv.i));
+ const c=all[tv.i],b=$('strip');tv.lock=Date.now()+900;b.scrollTo({left:c.offsetLeft-b.offsetLeft-(b.clientWidth-c.offsetWidth)/2,behavior:now?'auto':'smooth'});
+ const s=shows()[tv.i];$('tvname').textContent=s?s.p+': '+s.n:n?'Leave TV view':'No stream is live right now';$('tvstate').textContent=s?'Loading':'';
+ clearTimeout(tv.timer);if(s)tv.timer=setTimeout(play,now?0:450)}
+function play(){const s=shows()[tv.i];if(!s||!tv.on||!window.YT?.Player)return;tv.bad=0;
+ if(tv.p?.loadVideoById){tv.p.loadVideoById(s.v);return}
+ if(tv.p)return;$('scr').innerHTML='<div></div>';
+ tv.p=new YT.Player($('scr').firstChild,{videoId:s.v,playerVars:{autoplay:1,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,fs:0,origin:location.origin},
+  events:{onReady:()=>{$('scr').querySelector('iframe')?.setAttribute('tabindex','-1');const n=shows()[tv.i];if(n&&n.v!==s.v)tv.p.loadVideoById(n.v);else tv.p.playVideo()},
+   onError:e=>{if(![5,153].includes(e.data))over([101,150].includes(e.data)?'cannot be embedded':'unavailable')}}})}
+function over(why){const s=shows()[tv.i];if(!s)return;bury(s.id,why);st.on=st.on.filter(x=>x!==s.id);save();cards();go(Math.min(tv.i,Math.max(0,shows().length-1)),true)}
+setInterval(()=>{if(!tv.on||!tv.p?.getVideoData)return;const s=shows()[tv.i];if(!s)return;let d,t;try{d=tv.p.getVideoData();t=tv.p.getPlayerState()}catch{return}
+ if(d?.video_id!==s.v)return;
+ tv.bad=d.isLive===false&&(t===1||t===0)?tv.bad+1:0;if(tv.bad>=3)return over('no longer live');
+ $('tvstate').textContent=t===1?(tv.sound?'Live, sound on':'Live, muted. Press OK for sound'):t===2?'Paused':t===3?'Loading':'Waiting to start. Press OK to try playing'},1000);
+function ok(){if(tv.i>=shows().length){if(shows().length)closeTv();return}if(!tv.p?.getPlayerState)return;
+ if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});
+ if(tv.p.getPlayerState()!==1)tv.p.playVideo();tv.sound=!tv.sound;tv.sound?tv.p.unMute():tv.p.mute()}
+function wake(){$('tv').classList.remove('idle');clearTimeout(tv.idle);tv.idle=setTimeout(()=>$('tv').classList.add('idle'),7000)}
+addEventListener('keydown',e=>{if(!tv.on)return;const k=e.keyCode;
+ const f={37:()=>go(tv.i-1),39:()=>go(tv.i+1),227:()=>go(tv.i-1),228:()=>go(tv.i+1),13:()=>e.repeat||ok(),32:()=>e.repeat||ok(),40:()=>{},38:()=>{},27:closeTv,
+  179:()=>{if(tv.p?.getPlayerState)tv.p.getPlayerState()===1?tv.p.pauseVideo():tv.p.playVideo()}}[k];
+ if(!f)return;e.preventDefault();e.stopPropagation();f();if(!tv.on)return;if(k===38){clearTimeout(tv.idle);$('tv').classList.add('idle')}else wake()},true);
+$('tap').onclick=()=>{ok();wake()};$('prev').onclick=()=>{go(tv.i-1);wake()};$('nextb').onclick=()=>{go(tv.i+1);wake()};
+$('tv').onpointermove=wake;
+$('strip').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.i==='exit')closeTv();else{const i=+b.dataset.i;if(i===tv.i)ok();else go(i);wake()}};
+let settle;$('strip').onscroll=()=>{wake();if(Date.now()<tv.lock)return;clearTimeout(settle);settle=setTimeout(()=>{const b=$('strip'),m=b.getBoundingClientRect().left+b.clientWidth/2;
+ let best=0,gap=1e9;[...b.children].forEach((c,i)=>{const q=c.getBoundingClientRect(),g=Math.abs(q.left+q.width/2-m);if(g<gap){gap=g;best=i}});if(best!==tv.i)go(best)},250)};
+// streams.json is the shared list. Open pages read it again every two minutes and take over what was added or removed.
+async function refresh(){let list;try{list=await fetch('streams.json?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null)}catch{}
+ if(!Array.isArray(list)||!list.length)return;list.forEach(s=>s.id=s.v||s.u);
+ const cur=tv.on?shows()[tv.i]?.id:0,had=new Set(S.map(s=>s.id)),now=new Set(list.map(s=>s.id));
+ const fresh=list.filter(s=>!had.has(s.id)),lost=S.filter(s=>!now.has(s.id)&&!st.mine.some(m=>m.id===s.id));
+ if(!fresh.length&&!lost.length)return;
+ S.splice(0,S.length,...list,...st.mine);places=['All',...new Set(S.map(s=>s.p))];if(!places.includes(place))place='All';
+ for(const s of fresh)if(s.v&&!st.on.includes(s.id)&&!dead.has(s.id))st.on.push(s.id);
+ st.on=st.on.filter(id=>S.some(s=>s.id===id));st.seen=S.map(s=>s.id);for(const s of lost)dead.delete(s.id);
+ if(tv.on){save();cards();const k=shows().findIndex(s=>s.id===cur);if(k<0)go(Math.min(tv.i,shows().length-1),true);else{tv.i=k;go(k,true);clearTimeout(tv.timer)}}else wall()}
+setInterval(refresh,120000);window.refreshStreams=refresh;
+const isTv=/\bAFT|SMART-?TV|SmartTV|Tizen|Web0S|BRAVIA|Google ?TV|Android TV|CrKey/i.test(navigator.userAgent)||/Silk/.test(navigator.userAgent)&&!/\bKF[A-Z]{2,}|Mobile/.test(navigator.userAgent);
 function wall(){
  // tiles are never moved in the DOM: moving an iframe restarts its video
  st.on=st.on.filter(id=>S.some(s=>s.id===id));if(!st.on.includes(st.main))st.main=st.on[0]||'';if(!st.on.includes(st.aud))st.aud='';
@@ -113,12 +170,12 @@ function wall(){
   d.dataset.id=id;d.querySelector('iframe').src=src(s);tiles[id]=d;$('wall').append(d);watch(id)}
  for(const id in tiles){const d=tiles[id];d.classList.toggle('aud',id===st.aud);d.classList.toggle('main',id===st.main);d.querySelector('[data-a=aud]').setAttribute('aria-pressed',id===st.aud)}
  $('wall').className=st.lay==='focus'?'focus':'';$('wall').style.setProperty('--c',st.lay==='focus'?4:st.lay);
- $('lay').innerHTML=[['1','One column'],['2','Two across'],['3','Three across'],['4','Four across'],['focus','One big']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${st.lay===k}">${n}</button>`).join('')+'<button data-l="full">Full screen</button><button data-l="mute">Mute all</button><button data-l="share">Share this page</button>';
+ $('lay').innerHTML=[['1','One column'],['2','Two across'],['3','Three across'],['4','Four across'],['focus','One big']].map(([k,n])=>`<button data-l="${k}" aria-pressed="${st.lay===k}">${n}</button>`).join('')+'<button data-l="tv">TV view</button><button data-l="full">Full screen</button><button data-l="mute">Mute all</button><button data-l="share">Share this page</button>';
  gone();save();list();
 }
 const sound=()=>{for(const id in tiles)cmd(id,id===st.aud?'unMute':'mute')};
 if(WALL){document.body.classList.add('wall');st.aud='';
- $('lay').onclick=e=>{const k=e.target.dataset.l;if(!k)return;if(k==='share')share(document.title,location.href.split('#')[0],e.target);else if(k==='full')$('wall').requestFullscreen?.().catch(()=>{});else{if(k==='mute')st.aud='';else st.lay=k;wall();sound()}};
+ $('lay').onclick=e=>{const k=e.target.dataset.l;if(!k)return;if(k==='tv')openTv(true);else if(k==='share')share(document.title,location.href.split('#')[0],e.target);else if(k==='full')$('wall').requestFullscreen?.().catch(()=>{});else{if(k==='mute')st.aud='';else st.lay=k;wall();sound()}};
  $('wall').onclick=e=>{const a=e.target.dataset.a;if(!a)return;const id=e.target.closest('.tile').dataset.id;
   if(a==='aud')st.aud=st.aud===id?'':id;if(a==='main'){st.main=id;st.lay='focus'}if(a==='off')st.on=st.on.filter(x=>x!==id);if(a==='load'){const f=tiles[id].querySelector('iframe');f.src=f.src;if(st.aud===id)st.aud=''}wall();sound()};
  $('list').onclick=e=>{const sh=S.find(s=>s.id===e.target.dataset.s);if(sh)return share(sh.n,link(sh),e.target);const id=e.target.dataset.id;if(!id)return;st.on=st.on.includes(id)?st.on.filter(x=>x!==id):[...st.on,id];wall()};
@@ -126,11 +183,11 @@ if(WALL){document.body.classList.add('wall');st.aud='';
   if(!v&&!c){$('msg').textContent='That link has no video in it. Open the stream and copy its watch link.';return}
   const id=v||c;if(!S.some(s=>s.id===id)){const s={p:'Added by you',n:'Added stream '+(st.mine.length+1),t:u,v,c,id};S.push(s);st.mine.push(s);if(!places.includes(s.p))places.push(s.p)}
   if(!st.on.includes(id))st.on.push(id);$('url').value='';$('msg').textContent='Added.';wall()};
- wall();const a=document.createElement('script');a.src='https://www.youtube.com/iframe_api';document.head.append(a)}else list();
+ if(isTv||location.hash==='#tv')openTv();else wall();addEventListener('hashchange',()=>{if(location.hash==='#tv'&&!tv.on)openTv()});const a=document.createElement('script');a.src='https://www.youtube.com/iframe_api';document.head.append(a)}else list();
 const end=Date.UTC(2027,0,1,8);
 function tick(){const d=Math.ceil((end-Date.now())/1e3),z=n=>String(n).padStart(2,'0');
  if(d>0){$('clock').textContent=z(d/3600|0)+':'+z((d%3600)/60|0)+':'+z(d%60);$('next').textContent=d<=1800?'until midnight Pacific. Switch to your midnight stream now.':'until midnight Pacific. KRON4 and KING 5 start at 11:30 PM.'}
  else{$('clock').textContent='Happy 2027';$('next').textContent='It is midnight or later in Pacific Time.'}}
-tick();setInterval(tick,1000);
+tick();setInterval(tick,1000);const tc=()=>$('tvclock').textContent=$('clock').textContent;tc();setInterval(tc,1000);
 $('fx').innerHTML=[[690,80,74,'#ff7a66'],[900,62,56,'#f7e3a1'],[1070,104,82,'#6fd6c4'],[800,140,38,'#f0f7f3']].map(([x,y,r,c])=>Array.from({length:22},(_,i)=>{const a=i*Math.PI/11,k=i%2?.68:1,X=Math.cos(a),Y=Math.sin(a);return `<path d="M${x+X*r*.25} ${y+Y*r*.25}L${x+X*r*k} ${y+Y*r*k}" stroke="${c}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${x+X*r*k*1.12}" cy="${y+Y*r*k*1.12}" r="2.5" fill="${c}"/>`}).join('')).join('');
 }</script></body></html>
