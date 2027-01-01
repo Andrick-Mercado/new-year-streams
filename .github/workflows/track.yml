@@ -1,0 +1,37 @@
+name: Track streams
+# Runs once, checks every five minutes, and stops for good at 2 AM Pacific on January 1, 2027.
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'tools/**', '.github/workflows/track.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: track
+  cancel-in-progress: true
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 250
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every five minutes until 2 AM Pacific
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          end=$(date -ud '2027-01-01T10:00:00Z' +%s)
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            if node tools/track.mjs; then
+              if ! git diff --quiet streams.json; then
+                git commit -qm "Update streams" streams.json
+                git push -q origin HEAD:main HEAD:gh-pages || true
+              fi
+              # The report lives on its own branch, so it does not rebuild the site.
+              blob=$(git hash-object -w /tmp/status.json)
+              tree=$(printf '100644 blob %s\tstatus.json\n' "$blob" | git mktree)
+              git push -qf origin "$(git commit-tree "$tree" -m 'Stream status')":refs/heads/status || true
+            fi
+            sleep 300
+          done
