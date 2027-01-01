@@ -112,18 +112,37 @@ function drop(id,why,code){if(!tiles[id]||wasLive.has(id)||code===5||code===153)
 const MID=Date.UTC(2027,0,1,8),edge={};
 const STEPS=[['-600','Back 10 min'],['-60','Back 1 min'],['-10','Back 10 s'],['30','Ahead 30 s'],['mid','Midnight'],['live','Live']];
 const backButtons=()=>STEPS.filter(([k])=>k!=='mid'||Date.now()>MID).map(([k,n])=>`<button data-b="${k}">${n}</button>`).join('');
-const liveAt=id=>edge[id]?edge[id].t+(Date.now()-edge[id].at)/1e3:0;
-function note(id,p){let t;try{if(p.getPlayerState()!==1)return;t=p.getCurrentTime()}catch{return}if(t>0&&t>=liveAt(id)-1)edge[id]={t,at:Date.now()}}
+// Where a player is, and where live is, in the player's own seconds. getCurrentTime() adds the time since its last update, which
+// right after the start can be the whole Unix time; the numbers in progressState are the plain ones.
+const info=p=>p?.playerInfo?.progressState||{};
+function spot(p){const c=info(p).current;if(c>0)return c;let t=0;try{t=p.getCurrentTime()}catch{}return t>0&&t<1e8?t:0}
+const liveAt=(id,p)=>Math.max(info(p).seekableEnd||0,edge[id]?edge[id].t+(Date.now()-edge[id].at)/1e3:0);
+// The clock time at which the picture now on screen was recorded, when YouTube tells it. In milliseconds.
+function shotAt(p){let t=Number(info(p).ingestionTime);if(!t)return 0;if(t<1e11)t*=1e3;return Math.abs(Date.now()-t)<864e5?t:0}
+function note(id,p){try{if(p.getPlayerState()!==1)return}catch{return}const t=spot(p),at=Date.now();
+ if(!t||info(p).seekableEnd&&t>info(p).seekableEnd+60)return;const e=edge[id];if(!e||t>=e.t+(at-e.at)/1e3-1)edge[id]={t,at}}
 const ago=s=>s>=3600?Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min':s>=60?Math.floor(s/60)+' min '+Math.floor(s%60)+' s':Math.floor(s)+' s';
-function behind(id,p){try{const b=liveAt(id)-p.getCurrentTime();return edge[id]&&b>20?ago(b)+' behind live':''}catch{return ''}}
+function behind(id,p){const shot=shotAt(p),b=shot?(Date.now()-shot)/1e3:liveAt(id,p)-spot(p);return edge[id]&&b>40?ago(b)+' behind live':''}
 // `say` shows a message when the stream cannot go there.
-function jump(id,p,how,say){if(!p?.seekTo||!edge[id])return say('Wait until the video plays');
- const top=liveAt(id),now=p.getCurrentTime(),to=how==='live'?top:how==='mid'?top-(Date.now()-MID)/1e3-20:Math.min(top,now+Number(how));
- if(to<0)return say(how==='mid'?'This stream started after midnight':'That is before the stream started');
- p.seekTo(to,true);p.playVideo();say('');
- if(how!=='live'&&to<now-5)setTimeout(()=>{try{const t=p.getCurrentTime();if(t>to+45||(now-to<60&&t>now-2))say(t>now-5?'This channel does not allow rewinding':'This is as far back as it goes')}catch{}},3000)}
+const nap=ms=>new Promise(f=>setTimeout(f,ms)),trip={};
+async function jump(id,p,how,say){if(!p?.seekTo||!spot(p))return say('Wait until the video plays');
+ const me=trip[id]=Symbol(),mine=()=>trip[id]===me,first=info(p).seekableStart||0;
+ const now=spot(p),top=liveAt(id,p),shot=shotAt(p);
+ // Midnight: by the clock of the picture itself; without that, by the time that has passed since.
+ const goal=()=>{const s=shotAt(p);return s?spot(p)-(s-MID)/1e3-15:top-(Date.now()-MID)/1e3-15};
+ let to=how==='live'?top:how==='mid'?goal():Math.min(top,now+Number(how));
+ if(how==='mid'&&to<Math.max(0,first)-15)return say(first>0?'Midnight is further back than this stream goes':'This stream started after midnight');
+ if(to<first)to=first;
+ p.seekTo(to,true);p.playVideo();say(how==='mid'?'Going to midnight':'');if(how==='live'||to>=now-5)return;
+ await nap(3000);if(!mine())return;
+ const there=()=>Math.abs(spot(p)-to)<30;
+ // A long jump that did nothing is tried again in steps of ten minutes, which are known to work.
+ if(!there()&&now-to>600){for(let t=spot(p)-600;t>to&&mine();t-=600){p.seekTo(t,true);await nap(1500)}if(!mine())return;p.seekTo(to,true);await nap(3000);if(!mine())return}
+ // The picture's own clock tells whether this is midnight; correct it once if not.
+ if(how==='mid'&&shotAt(p)&&Math.abs(shotAt(p)-MID)>45e3){to=Math.max(first,goal());p.seekTo(to,true);await nap(3000);if(!mine())return}
+ say(there()?'':spot(p)>now-3?'This channel does not allow rewinding':'This is as far back as it goes')}
 const said={};const tell=id=>m=>{said[id]=m?[m,Date.now()]:0;paint()};
-const line=(id,p)=>said[id]&&Date.now()-said[id][1]<6000?said[id][0]:behind(id,p);
+const line=(id,p)=>location.hash==='#debug'?JSON.stringify({now:Math.round(spot(p)),raw:Math.round(p?.getCurrentTime?.()||0),start:info(p).seekableStart,end:Math.round(info(p).seekableEnd||0),clock:info(p).ingestionTime,live:Math.round(liveAt(id,p)),seek:info(p).allowSeeking}):said[id]&&Date.now()-said[id][1]<6000?said[id][0]:behind(id,p);
 function paint(){for(const id in players){const e=tiles[id]?.querySelector('.back span');if(e)e.textContent=line(id,players[id])||'Live'}}
 setInterval(()=>{for(const id in players)note(id,players[id]);paint()},1000);
 const strikes={},wasLive=new Set();
